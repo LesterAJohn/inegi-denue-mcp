@@ -1,0 +1,168 @@
+{
+  "source": {
+    "title": "API del DENUE",
+    "officialUrl": "https://www.inegi.org.mx/servicios/api_denue.html",
+    "snapshotPath": "docs/denue-api-documentation.html",
+    "retrievedDate": "2026-11-07",
+    "version": "v1",
+    "notes": "This reviewed inventory is normalized from the supplied official HTML snapshot. The documentation provides URL examples and parameter descriptions, not an OpenAPI document."
+  },
+  "operations": [
+    {
+      "operationId": "buscar",
+      "method": "GET",
+      "path": "/app/api/denue/v1/consulta/Buscar/{condition}/{latitude},{longitude}/{distanceMeters}/{token}",
+      "tool": "denue_search_nearby",
+      "classification": "read-only",
+      "permissions": [
+        "valid INEGI DENUE API token"
+      ],
+      "parameters": [
+        "condition",
+        "latitude",
+        "longitude",
+        "distanceMeters",
+        "token"
+      ],
+      "response": "JSON array of establishment records; sample fields include CLEE, Id, Nombre, Razon_social, Clase_actividad, Estrato, address/contact/location fields.",
+      "status": "implemented",
+      "test": "tests/denue-service.test.js; tests/server.integration.test.js"
+    },
+    {
+      "operationId": "ficha",
+      "method": "GET",
+      "path": "/app/api/denue/v1/consulta/Ficha/{establishmentId}/{token}",
+      "tool": "denue_get_establishment",
+      "classification": "read-only",
+      "permissions": [
+        "valid INEGI DENUE API token"
+      ],
+      "parameters": [
+        "establishmentId",
+        "token"
+      ],
+      "response": "JSON array containing the documented establishment record fields.",
+      "status": "implemented",
+      "test": "tests/denue-service.test.js; tests/server.integration.test.js"
+    },
+    {
+      "operationId": "nombre",
+      "method": "GET",
+      "path": "/app/api/denue/v1/consulta/Nombre/{name}/{entityCode}/{initialRecord}/{finalRecord}/{token}",
+      "tool": "denue_search_by_name",
+      "classification": "read-only",
+      "permissions": [
+        "valid INEGI DENUE API token"
+      ],
+      "parameters": [
+        "name",
+        "entityCode",
+        "initialRecord",
+        "finalRecord",
+        "token"
+      ],
+      "response": "JSON array of establishment records.",
+      "status": "implemented",
+      "test": "tests/denue-service.test.js; tests/server.integration.test.js"
+    },
+    {
+      "operationId": "buscarEntidad",
+      "method": "GET",
+      "path": "/app/api/denue/v1/consulta/BuscarEntidad/{condition}/{entityCode}/{initialRecord}/{finalRecord}/{token}",
+      "tool": "denue_search_by_entity",
+      "classification": "read-only",
+      "permissions": [
+        "valid INEGI DENUE API token"
+      ],
+      "parameters": [
+        "condition",
+        "entityCode",
+        "initialRecord",
+        "finalRecord",
+        "token"
+      ],
+      "response": "JSON array of establishment records.",
+      "status": "implemented",
+      "test": "tests/denue-service.test.js; tests/server.integration.test.js"
+    },
+    {
+      "operationId": "buscarAreaAct",
+      "method": "GET",
+      "path": "/app/api/denue/v1/consulta/BuscarAreaAct/{entityCode}/{municipalityCode}/{localityCode}/{agebCode}/{blockCode}/{sectorCode}/{subsectorCode}/{branchCode}/{classCode}/{name}/{initialRecord}/{finalRecord}/{establishmentId}/{token}",
+      "tool": "denue_search_by_area_activity",
+      "classification": "read-only",
+      "permissions": [
+        "valid INEGI DENUE API token"
+      ],
+      "parameters": [
+        "entityCode",
+        "municipalityCode",
+        "localityCode",
+        "agebCode",
+        "blockCode",
+        "sectorCode",
+        "subsectorCode",
+        "branchCode",
+        "classCode",
+        "name",
+        "initialRecord",
+        "finalRecord",
+        "establishmentId",
+        "token"
+      ],
+      "response": "JSON array of establishment records with additional geographic/activity fields in the documented example.",
+      "status": "implemented",
+      "test": "tests/denue-service.test.js; tests/server.integration.test.js"
+    },
+    {
+      "operationId": "buscarAreaActEstr",
+      "method": "GET",
+      "path": "/app/api/denue/v1/consulta/BuscarAreaActEstr/{entityCode}/{municipalityCode}/{localityCode}/{agebCode}/{blockCode}/{sectorCode}/{subsectorCode}/{branchCode}/{classCode}/{name}/{initialRecord}/{finalRecord}/{establishmentId}/{stratum}/{token}",
+      "tool": "denue_search_by_area_activity_stratum",
+      "classification": "read-only",
+      "permissions": [
+        "valid INEGI DENUE API token"
+      ],
+      "parameters": [
+        "entityCode",
+        "municipalityCode",
+        "localityCode",
+        "agebCode",
+        "blockCode",
+        "sectorCode",
+        "subsectorCode",
+        "branchCode",
+        "classCode",
+        "name",
+        "initialRecord",
+        "finalRecord",
+        "establishmentId",
+        "stratum",
+        "token"
+      ],
+      "response": "JSON array of establishment records with employee-size stratum filter.",
+      "status": "implemented",
+      "test": "tests/denue-service.test.js; tests/server.integration.test.js"
+    },
+    {
+      "operationId": "cuantificar",
+      "method": "GET",
+      "path": "/app/api/denue/v1/consulta/Cuantificar/{activityCodes}/{geographicCodes}/{stratum}/{token}",
+      "tool": "denue_quantify",
+      "classification": "read-only",
+      "permissions": [
+        "valid INEGI DENUE API token"
+      ],
+      "parameters": [
+        "activityCodes",
+        "geographicCodes",
+        "stratum",
+        "token"
+      ],
+      "response": "JSON array of count rows with AE (activity), AG (geographic area), and Total.",
+      "status": "implemented",
+      "test": "tests/denue-service.test.js; tests/server.integration.test.js"
+    }
+  ],
+  "exclusions": []
+}

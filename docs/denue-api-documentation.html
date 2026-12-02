@@ -1,0 +1,1723 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <title>API del DENUE</title>
+    <meta charset="UTF-8">   
+<!--	<meta http-equiv="refresh" content="0; url=/servicios/api_denue/default.html"/> -->
+    <meta name="keywords" content="INEGI, API, DENUE, desarrollar aplicaciones, datos de identificación, ubicación, tamaño, establecimientos, actividad económica">
+    <meta name="description" content="La API del DENUE te permite consultar datos de identificación, ubicación, actividad económica y tamaño de más de 5 millones de establecimientos a nivel nacional, por entidad federativa y municipio. Puedes utilizar la API para crear aplicaciones que muestren la información directamente de las bases de datos del INEGI en el preciso momento en que se actualiza.">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="Instituto Nacional de Estadística y Geografía (INEGI)">	
+	<meta name="dc.identificier"content="https://www.inegi.org.mx/Sistemas de Consulta/api_denue.html"/>
+	<meta name="dc.title"content="API de DENUE"/>
+	<meta name="dc.subject"content="aplicación, informática, computadoras, ordenador, biblioteca, directorio, empresa, comerciales, negocios, empleados"/>
+	<meta name="dc.description"content="La interfaz de programación de aplicaciones o API del DENUE permite consultar datos de identificación, ubicación,
+	actividad económica y tamaño de más de 5 millones de establecimientos a nivel nacional, por entidad federativa y municipio. Se puede utilizar la API para 
+	crear aplicaciones que muestren la información directamente de las bases de datos del INEGI en el preciso momento en que se actualiza"/>
+	<meta name="dc.publisher"content="Instituto Nacional de Estadística y Geografía. INEGI"/>
+	<meta name="dc.date"content=" "/>
+	<meta name="dc.issued"content=" "/>
+	<meta name="dc.modified"content=" "/>
+	<meta name="dc.format"content="text/html"/>
+	<meta name="dc.source"content=" "/>
+	<meta name="dc.language"content="es"/>
+	<meta name="dc.relation"content=" "/>
+	<meta name="dc.spatial"content="Estados Unidos Mexicanos"/>
+	<meta name="dc.subject" content="Empresas y Establecimientos, Directorio de empresas y establecimientos"/>	
+    <link href="/estilos/sitio/con_sitio.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="/estilos/sitio/plantillas.min.css">
+    <link rel="stylesheet" href="/estilos/sitio/shCoreDefault.min.css">
+	<script type="text/javascript" src="https://code.jquery.com/jquery-1.11.2.min.js"></script>
+    <script src="/componentes/encabezado/js/recursos.min.js"></script>
+    <script src="/lib/sitio/shCore.min.js"></script>
+    <script type="text/javascript" src="/lib/sitio/shBrushJScript.min.js"></script>
+    <script src="/lib/sitio/shBrushXml.min.js"></script>
+	
+
+
+ <style>
+ 
+ 
+  
+
+ 
+     .dl-horizontal-dt-ren
+{
+ white-space: normal !important;
+
+
+}
+     .inegi-nav-desp {
+           margin-right: 10px;
+  margin-top: 3px;
+     }
+     a.mapEj {
+         color:#333;
+     }
+     a.mapEj:hover {
+         color:#23527c;
+         text-decoration:none
+     }
+     .padd10 {padding-top:10px
+       }
+     .inegi-nav-der {
+    color: #333;
+    font-size: .6em;
+    top: -1px;
+    padding: 4px;
+	
+	
+}
+
+ .mensajes {
+        width: 100%;
+        text-align: right;
+     
+       
+    }
+    .mensajes .sideR .contenedor {
+   
+        text-align: left;
+        max-width: 100%;
+        position: relative;
+    }
+
+    .contenedor .text {
+        -ms-word-break: break-all;
+        word-break: break-all;
+        word-break: break-word;
+        /* Sólo WebKit -NO DOCUMENTADO */
+        -ms-hyphens: auto;
+        /* Guiones para separar en sílabas */
+        -moz-hyphens: auto;
+        /*  depende de lang en <html>      */
+        -webkit-hyphens: auto;
+        hyphens: auto;
+    }
+
+
+    .json-container {
+      background: #ffffff;   
+      font-family: Consolas, monospace;
+      font-size:9px;
+    }
+
+    pre {
+      margin: 0;  
+      color: #222;
+	  font-size:9px !important
+    }
+
+    .key {
+      color: #000;
+    }
+
+    .value {
+      color: #7CB342; /* Verde similar al de la imagen */
+    }
+
+    .symbol {
+      color: #555;
+    }
+
+    </style>
+	 <script>
+
+        function reloadIframe(){
+            var iframe = document.getElementById('tokenVerify');
+            iframe.src = iframe.src;
+			//document.getElementById("miIframe").src=url
+
+        
+        }
+    </script>
+</head>
+<body>
+    <div id="Encabezado" data-temselec="2" data-english="1"></div>
+    <section>
+        <div class="jumbo">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-12"><ul class="st_barra-nav"  role="navigation" ><li><a href="/default.html" >Inicio</a></li><li>/</li><li><a href="/siscon/" >Sistemas de Consulta</a></li><li>/</li><li><a href="/servicios/api_denue.html" >APIs</a></li></ul >
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+	<div class="container con_principal " id="contM"> 
+        <div class="row">
+        <div class="col-md-3" id="columna-2"><!--la lucura loca insana machin-->
+                    <div class="row" style="padding-left:0;padding:0px 15px; position:relative;">
+                        <div class="col-xs-12" >
+                           
+                                <div class="row con_desf_inf">
+ <!-- <div id="MenuLateral" data-menu="desa" data-menuid="1" data-opcionid="1.2" data-desglose="1" data-abierto="0"> -->
+											
+<div id="MenuLateral" data-menuid="1" data-id="1.2" data-menu="desa"  data-desglose="1"  >
+                                                               <!-- <script src="/componentes/menu/js/menu_lateral.min.js"></script>-->
+ <script src="/componentes/menu/js/menu_lat.min.js"></script>	
+                                                            </div>  
+							 </div>							
+														
+		
+                       										
+														
+														
+                        </div><!--col3-12-->
+                    </div><!--row-->
+                </div><!--col-3-->
+	        <div class="col-md-9" id="columna-1">
+                <div class="row con_desf_inf no-pad" >
+                    <div class="pad10">
+                        <h2 >API del DENUE</h2>
+                        <p >
+                            La API del DENUE te permite consultar datos de identificación, ubicación, actividad económica y tamaño de más de 5 millones de establecimientos a nivel nacional, por entidad federativa y municipio. Puedes utilizar la API para crear aplicaciones que muestren la información directamente de las bases de datos del INEGI en el preciso momento en que se actualiza.
+                        </p>
+                    </div>
+                </div>
+					<!--rowdesf-->		
+					<div class="row con_desf_inf no-pad" >
+						<div role="tabpanel">
+                          <!-- Nav tabs -->
+                          <ul class="nav nav-tabs" role="tablist">
+ <li role="presentation" class="active"><a href="#1" aria-controls="home" role="tab" data-toggle="tab" >Información disponible</a></li>
+                            <li role="presentation"><a href="#profile" aria-controls="profile" role="tab" data-toggle="tab" >Guía para desarrolladores</a></li>
+                            <li role="presentation"><a href="#settings" aria-controls="settings" role="tab" data-toggle="tab" >Ejemplo</a></li>
+                          </ul>
+						
+						                              <!-- Tab panes -->
+                          <div class="tab-content">
+                              <div role="tabpanel" class="tab-pane active pad20 temMenuDes" id="1">
+
+                                  <h4 style="color:#2279c0" >Listado de indicadores disponibles</h4>
+
+                                  <p >El INEGI pone a tu disposición la siguiente información de más de 5 millones de establecimientos.</p>
+                                  <ul class="lista-temas">
+                                      <li ><span class="inegi-dot no-child "></span>CLEE</li>
+                                      <li ><span class="inegi-dot no-child "></span>Id de establecimiento</li>
+                                      <li ><span class="inegi-dot no-child "></span>Nombre del establecimiento</li>
+                                      <li ><span class="inegi-dot no-child "></span>Razón social</li>
+                                      <li ><span class="inegi-dot no-child "></span>Clase de la actividad económica</li>
+                                      <li ><span class="inegi-dot no-child "></span>Estrato (Personal ocupado)</li>
+                                      <li ><span class="inegi-dot no-child "></span>Tipo de la vialidad</li>
+                                      <li ><span class="inegi-dot no-child "></span>Calle</li>
+                                      <li ><span class="inegi-dot no-child "></span>Número exterior</li>
+                                      <li ><span class="inegi-dot no-child "></span>Número interior</li>
+                                      <li ><span class="inegi-dot no-child "></span>Colonia</li>
+                                      <li ><span class="inegi-dot no-child "></span>Código postal</li>
+                                      <li ><span class="inegi-dot no-child "></span>Localidad, municipio y entidad federativa</li>
+                                      <li ><span class="inegi-dot no-child "></span>Teléfono</li>
+                                      <li ><span class="inegi-dot no-child "></span>Correo electrónico</li>
+                                      <li ><span class="inegi-dot no-child "></span>Página de internet</li>
+                                      <li ><span class="inegi-dot no-child "></span>Tipo de establecimiento</li>
+                                      <li ><span class="inegi-dot no-child "></span>Longitud</li>
+                                      <li ><span class="inegi-dot no-child "></span>Latitud</li>
+                                  </ul>
+
+
+                              </div><!--1-->
+                            <div role="tabpanel" class="tab-pane" id="profile">
+                                <div class="pad20 temMenuDes">
+                                    <h5 style="color:#2279c0" >Guía para desarrolladores</h5>
+                                    <ul class="lista-temas">
+                                        <li><span class="inegi-dot no-child "></span><a href="#introduccion"  >Introducción.</a></li>
+                                        <li><span class="inegi-dot no-child "></span><a href="#audiencia"  >Audiencia.</a></li>
+                                        <li>
+                                            <span class="inegi-nav-der"  ></span>Métodos para obtener información a través de la API
+                                            <ul>
+                                                <li><span class="inegi-dot no-child "></span><a href="#metBus"  >Buscar</a></li>
+                                                <li><span class="inegi-dot no-child "></span><a href="#metFic" >Ficha</a></li>
+							<li><span class="inegi-dot no-child "></span><a href="#metNombre"  >Nombre</a></li>
+							<li><span class="inegi-dot no-child "></span><a href="#metBuscEnt"  >BuscarEntidad</a></li>
+							<li><span class="inegi-dot no-child "></span><a href="#metAEAG"  >BuscarAreaAct</a></li>
+							<li><span class="inegi-dot no-child "></span><a href="#metAEAGEstr" >BuscarAreaActEstr</a></li>
+							<li><span class="inegi-dot no-child "></span><a href="#metCuantifica"  >Cuantificar</a></li>
+
+                                            </ul>
+                                        </li>
+                                        <li><span class="inegi-dot no-child "></span><a href="#comoutilizar"  >Cómo utilizar la API.</a></li>
+                                        <li><span class="inegi-dot no-child "></span><a href="#preguntas"  >Preguntas</a></li>
+                                    </ul>
+                                    <h5 id="introduccion" class="padd10" >Introducción</h5>
+                                    <p >Bienvenido a la documentación para desarrolladores de la API del DENUE. El INEGI se une a la iniciativa de datos de libre acceso con el objetivo de ampliar la disponibilidad de la información para los usuarios.</p>
+
+                                    <h5 id="audiencia" class="padd10" >Audiencia</h5>
+                                    <p >Esta documentación está dirigida a los desarrolladores familiarizados con la programación JavaScript y con conocimientos de programación orientada a objetos.</p>
+                                    <h5 class="padd10" >Métodos para obtener información a través de la API</h5>
+                                   
+					      <h5 style="background:transparent;color:#333;padding-left:0" id="metBus" >Buscar</h5>
+                                    <p >Realiza una consulta de todos los establecimientos que cumplan las condiciones definidas.</p>
+                                    <p >Parámetros de entrada:</p>
+
+                                    <dl class="dl-horizontal">
+                                        <dt >Condición</dt>
+                                        <dd >Palabra(s) a buscar en el nombre del establecimiento, razón social, calle, colonia, clase de la actividad económica, entidad federativa, municipio y localidad. Para buscar más de una palabra se deberán separar con una coma.<br/>
+										Para buscar todos los establecimientos se deberá ingresar la palabra "todos".</dd>
+                                        <dt >Coordenadas</dt>
+                                        <dd >Par de coordenadas que definen el punto en el mapa a partir del cual se hará la consulta alrededor. El formato de las coordenadas es latitud y longitud.</dd>
+                                        <dt >Distancia</dt>
+                                        <dd >Cantidad de metros a partir de las coordenadas que definen el radio de búsqueda. La distancia máxima es de 5,000 metros.</dd>
+                                        <dt >Token</dt>
+                                        <dd >Número único que permite hacer consultas, el cual se puede obtener al registrarse
+							<a data-toggle="modal" onclick="reloadIframe()" data-target="#myModal" href="#" aria-label="vínculo a registrarse">aquí</a>.</dd>
+                                   
+						 </dl>
+                                    <h3 style="background:transparent;color:#333;padding-left:0" id="metFic" >Ficha</h3>
+                                    <p >Obtiene la información de un establecimiento en específico.</p>
+                                    <p >Parámetros de entrada:</p>
+
+                                    <dl class="dl-horizontal">
+                                        <dt >Id</dt>
+                                        <dd >Clave única del establecimiento. </dd>
+                                        <dt >Token</dt>
+                                        <dd >Número único que permite hacer consultas, el cual se puede obtener al registrarse
+							<a data-toggle="modal" onclick="reloadIframe()" data-target="#myModal" href="#" aria-label="vínculo a registrarse">aquí</a>  </dd>
+                                    </dl>
+                                
+
+									 <h3 style="background:transparent;color:#333;padding-left:0" id="metNombre" >Nombre</h3>
+									<p >Realiza una consulta de todos los establecimientos por nombre o razón social y puede ser acotado por entidad federativa.</p>
+									<p >Parámetros de entrada:</p>
+									
+									<dl class="dl-horizontal">
+									 <dt class="dl-horizontal-dt-ren" >Nombre del establecimiento ó razón social</dt>
+                                    <dd >Palabra(s) a buscar que se encuentran en el nombre del establecimiento o la razón social.</dt>
+									<dt >Entidad federativa</dt>
+									<dd >Clave de dos dígitos de la entidad federativa (01 a 32). Para incluir todas las entidades se especifica 00.</dt>
+                                     <dt >Registro inicial</dt>
+									 <dd >Número de registro a partir del cuál se mostrarán los resultados de la búsqueda.</dt>
+									 <dt >Registro  final</dt>
+									 <dd >Número de registro final que se mostrará en los resultados de la búsqueda.</dt>
+                                                   <dt >Token</dt> 
+									 <dd >Número único que permite hacer consultas, el cual se puede obtener al registrarse
+										<a data-toggle="modal" onclick="reloadIframe()" data-target="#myModal" href="#" aria-label="vínculo a registrarse">aquí</a>  </dd>			   
+									 
+
+									</dl>
+									
+									<h3 style="background:transparent;color:#333;padding-left:0" id="metBuscEnt" >BuscarEntidad</h3>
+									<p >Realiza una consulta de todos los establecimientos y puede ser acotada por entidad federativa.</p>
+									<p >Parámetros de entrada:</p>
+									
+									<dl class="dl-horizontal">
+									 <dt >Condición</dt>
+									 <dd >Palabra(s) a buscar dentro del nombre del establecimiento, razón social, calle, colonia, clase de la actividad económica, entidad federativa, municipio y localidad. Para buscar más de una palabra se deberán separar con una coma.</br>
+									 Para buscar todos los establecimientos se deberá ingresar la palabra "todos".</dt>        
+									 <dt >Entidad federativa</dt>
+									 <dd >Clave de dos dígitos de la entidad federativa (01 a 32). Para incluir todas las entidades se especifica 00.</dt>
+									 <dt >Registro inicial</dt>
+									 <dd >Número de registro a partir del cuál se mostrarán los resultados de la búsqueda.</dt>									  
+									 <dt >Registro final</dt>
+									 <dd >Número de registro final que se mostrará en los resultados de la búsqueda.</dt>
+									 <dt >Token</dt>
+									 <dd >Número único que permite hacer consultas, el cual se puede obtener al registrarse
+								      	<a data-toggle="modal" onclick="reloadIframe()" data-target="#myModal" href="#" aria-label="vínculo a registrarse">aquí</a>  </dd>
+									
+									
+									</dl>
+									
+									
+									<h3 style="background:transparent;color:#333;padding-left:0" id="metAEAG" >BuscarAreaAct</h3>
+									<p >Realiza una consulta de todos los establecimientos con la opción de acotar la búsqueda por área geográfica, actividad económica, nombre y clave del establecimiento.</p>
+									<p >Parámetros de entrada:</p>
+									
+									
+									<dl>
+									 <dl class="dl-horizontal">
+								 	 <dt >Entidad federativa</dt>
+                                    <dd >Clave de dos dígitos de la entidad federativa (01 a 32). Para incluir todas las entidades se especifica 00.</dd>
+									<dt >Municipio</dt>
+									 <dd >Clave de tres dígitos del municipio (ej. 001). Para incluir todos los municipios se especifica 0.</dd>
+									 <dt >Localidad</dt>
+									 <dd >Clave de cuatro dígitos de la  localidad (ej. 0001 ). Para incluir todas las localidades se especifica 0.</dd>
+									  <dt >AGEB</dt>
+									 <dd >Clave  de cuatro dígitos AGEB(ej. 2000 ).Para incluir todas las AGEBS se especifica 0</dd>
+									  <dt >Manzana</dt>
+									 <dd >Clave de tres dígitos de la manzana (ej. 043 ). Para incluir todas las manzanas se especifica 0.</dd>
+									   <dt >Sector</dt>
+									 <dd >Clave de dos dígitos del sector de la actividad económica  (ej. 46 ). Para  incluir  todos los sectores se especifica 0.</dd>	
+                                                          <dt >Subsector</dt>									 
+									 <dd >Clave de tres dígitos del subsector de la actividad económica  ( ej. 464 ). Para incluir todos los subsectores se especifica 0.</dd>
+									  <dt >Rama</dt>									 
+									 <dd >Clave de cuatro dígitos de la rama de la actividad económica (ej. 4641 ). Para incluir todas las ramas se especifica 0.</dd>
+									  <dt >Clase</dt>									 
+									 <dd >Clave de seis dígitos de la clase (ej. 464112 ). Para incluir  todas las actividades se especifica 0.</dd>
+									   <dt class="dl-horizontal-dt-ren" >Nombre del establecimiento</dt>									 
+									 <dd >Nombre del establecimiento a buscar. Para incluir todos los establecimientos se especifica 0. </dd>
+									  <dt >Registro inicial</dt>
+									 <dd >Número de registro a partir del cuál se mostrarán los resultados de la búsqueda.</dt>			  
+									 <dt >Registro final</dt>
+									 <dd >Número de registro final que se mostrará en resultados de la búsqueda.</dt>
+									 <dt >Id</dt>									 
+									 <dd >Clave única del establecimiento. Para incluir todos los establecimientos se especifica 0.</dd>																 
+									 <dt >Token</dt>
+									 <dd >Número único que permite hacer consultas, el cual se puede obtener al registrarse
+								      	<a data-toggle="modal" onclick="reloadIframe()" data-target="#myModal" href="#" aria-label="vínculo a registrarse">aquí</a>  </dd>
+									</dl>
+									
+									<h3 style="background:transparent;color:#333;padding-left:0" id="metAEAGEstr" >BuscarAreaActEstr</h3>
+									<p >Realiza una consulta de todos los establecimientos con la opción de acotar la búsqueda por área geográfica, actividad económica, nombre,clave del establecimiento y estrato.</p>
+									<p >Parámetros de entrada:</p>
+									
+									
+									<dl>
+									   <dl class="dl-horizontal">
+									 <dt >Entidad federativa</dt>
+                                     <dd >Clave de dos dígitos de la entidad federativa (01 a 32). Para incluir todas las entidades se especifica 00.</dd>
+									<dt >Municipio</dt>
+									 <dd >Clave de tres dígitos del municipio (ej. 001). Para incluir todos los municipios se especifica 0.</dd>
+									 <dt >Localidad</dt>
+									 <dd >Clave de cuatro dígitos de la  localidad (ej. 0001 ). Para incluir todas las localidades se especifica 0.</dd>
+									  <dt >AGEB</dt>
+									 <dd >Clave  de cuatro dígitos AGEB(ej. 2000 ).Para incluir todas las AGEBS se especifica 0</dd>
+									  <dt >Manzana</dt>
+									 <dd >Clave de tres dígitos de la manzana (ej. 043 ). Para incluir todas las manzanas se especifica 0.</dd>
+									   <dt >Sector</dt>
+									 <dd >Clave de dos dígitos del sector de la actividad económica  (ej. 46 ). Para  incluir  todos los sectores se especifica 0.</dd>	
+                                                          <dt >Subsector</dt>									 
+									 <dd >Clave de tres dígitos del subsector de la actividad económica  ( ej. 464 ). Para incluir todos los subsectores se especifica 0.</dd>
+									  <dt >Rama</dt>									 
+									 <dd >Clave de cuatro dígitos de la rama de la actividad económica (ej. 4641 ). Para incluir todas las ramas se especifica 0.</dd>
+									  <dt >Clase</dt>									 
+									 <dd >Clave de seis dígitos de la clase (ej. 464112 ). Para incluir  todas las actividades se especifica 0.</dd>
+									   <dt class="dl-horizontal-dt-ren" >Nombre del establecimiento</dt>									 
+									 <dd >Nombre del establecimiento a buscar. Para incluir todos los establecimientos se especifica 0. </dd>
+									  <dt >Registro inicial</dt>
+									 <dd >Número de registro a partir del cuál se mostrarán los resultados de la búsqueda.</dt>			  
+									 <dt >Registro final</dt>
+									 <dd >Número de registro final que se mostrará en resultados de la búsqueda.</dt>
+									 <dt >Id</dt>									 
+									 <dd >Clave única del establecimiento. Para incluir todos los establecimientos se especifica 0.</dd>
+									 <dt >Estrato</dt>									 
+									 <dd >Clave de un dígito del estrato. Para incluir todos los tamaños se especifica 0.</dd>
+									 <dd > 1. Para incluir de 0 a 5 personas.</dd>
+									 <dd > 2. Para incluir de 6 a 10 personas.</dd>
+									 <dd > 3. Para incluir de 11 a 30 personas.</dd>
+									 <dd > 4. Para incluir de 31 a 50 personas.</dd>
+									 <dd > 5. Para incluir de 51 a 100 personas.</dd>
+									 <dd > 6. Para incluir de 101 a 250 personas.</dd>
+									 <dd > 7. Para incluir de 251 y más personas.</dd>									 
+									 <dt >Token</dt>
+									 <dd >Número único que permite hacer consultas, el cual se puede obtener al registrarse
+								      	<a data-toggle="modal" onclick="reloadIframe()" data-target="#myModal" href="#" aria-label="vínculo a registrarse">aquí</a>  </dd>
+									</dl>
+									
+                                    <h3 style="background:transparent;color:#333;padding-left:0" id="metCuantifica" >Cuantificar</h3>
+									<p >Realiza un conteo de todos los establecimientos con la opción de acotar la búsqueda por área geográfica, actividad económica y estrato.</p>
+									<p >Parámetros de entrada:</p>
+									 
+									
+									<dl>
+									   <dl class="dl-horizontal">
+									 <dt >Actividad económica</dt>
+                                     <dd >Clave de dos a cinco dígitos de la actividad económica. Para considerar más de una clave deberás separarlas con coma. Para incluir todas las actividades se especifica 0.</dd>
+									   <dd > Dos dígitos para incluir  nivel sector (ej.46).</dd>
+									 <dd > Tres dígitos para incluir  nivel subsector (ej. 464).</dd>
+									 <dd > Cuatro dígitos para incluir  nivel rama (ej. 4641).</dd>
+									 <dd > Cinco dígitos para incluir  nivel subrama (ej. 46411).</dd>
+									 <dd > Seis dígitos para incluir  nivel clase (ej. 464111).</dd>
+									  <dt >Área geográfica</dt>
+                                     <dd >Clave de dos a nueve dígitos del área geográfica. Para considerar más de una clave deberás separarlas con coma. Para incluir todo el país se especifica 0.</dd>
+									 <dd > Dos dígitos para incluir nivel estatal (ej.01 a 32).</dd>
+									 <dd > Cinco dígitos dígitos para incluir nivel municipal (ej. 01001).</dd>
+									 <dd > Nueve dígitos para incluir nivel localidad (ej. 010010001).</dd>									 
+									  <dt >Estrato</dt>									 
+									 <dd >Clave de un dígito del estrato. Para incluir todos los tamaños se especifica 0.</dd>
+									 <dd > 1. Para incluir de 0 a 5 personas.</dd>
+									 <dd > 2. Para incluir de 6 a 10 personas.</dd>
+									 <dd > 3. Para incluir de 11 a 30 personas.</dd>
+									 <dd > 4. Para incluir de 31 a 50 personas.</dd>
+									 <dd > 5. Para incluir de 51 a 100 personas.</dd>
+									 <dd > 6. Para incluir de 101 a 250 personas.</dd>
+									 <dd > 7. Para incluir de 251 y más personas.</dd>
+									  <dt >Token</dt>
+									 <dd >Número único que permite hacer consultas, el cual se puede obtener al registrarse
+								     <a data-toggle="modal" onclick="reloadIframe()" data-target="#myModal" href="#" aria-label="vínculo a registrarse">aquí</a>  </dd>
+									</dl>
+									
+									<div class="container">
+									<!-- Trigger the modal with a button -->
+									<!-- Modal -->
+									<div class="modal fade" id="myModal" role="dialog">
+									<div class="modal-dialog">
+									<!-- Modal content-->
+									<div class="modal-content">
+									<div class="modal-header">
+									<button type="button"  aria-label="cerrar" class="close" data-dismiss="modal">&times;</button>
+									<h5 class="modal-title">Cómo obtener un token</h5>
+									</div>
+									<div class="modal-body">
+									<iframe id="tokenVerify" src="/app/api/denue/tokenVerify/tokenverify.html " width="100%" height="185"  frameborder="0" ></iframe>									
+									</div>
+									<!--<div class="modal-footer">
+									<button type="button" onclick="reloadIframe()" class="btn btn-default" data-dismiss="modal" >Close</button>
+									</div> -->
+									</div>
+									</div>
+									</div>
+									</div>
+
+
+
+                                    <h5 id="comoutilizar" class="padd10" >Cómo utilizar la API</h5>
+                                    <h3 style="background:transparent;color:#333;padding-left:0">Buscar</h3>
+                                    <p >
+                                        Para consultar la API se envían los parámetros directamente en la URL, por ejemplo para el método de Buscar se hace de la siguiente manera:
+                                        <br><br>                
+                                    </p>
+									<div style="width:100%" class="mensajes">
+    
+        <div class="sideR">
+            <div class="contenedor">
+             
+                
+            
+                    <div  style="width:100%" class="text"><b>https://www.inegi.org.mx/app/api/denue/v1/consulta/Buscar/camiones/21.85717833,-102.28487238/250/[aquí va tu Token]</b>
+									 </div>
+            
+
+            </div>
+        </div>
+    </div> 
+	</br>
+                                    <p >Estos son los datos que regresa la URL anterior:</p>
+                                  <!--  <img class="img-responsive" src="/servicios/img/Buscar.png" alt="" tabindex="489" aria-label="imagen alusiva de los datos que regresa la URL anterior"> --><br><br> 
+								  <div class="json-container ">
+ <pre class="syntaxhighlighter  js">
+<span class="symbol">[</span>
+  <span class="symbol">{</span>
+    <span class="key">"CLEE"</span>: <span class="value">"01001721112000684"</span>,
+    <span class="key">"Id"</span>: <span class="value">"9321560"</span>,
+    <span class="key">"Nombre"</span>: <span class="value">"HOTEL FAIRFIELD INN SUITES MARRIOT"</span>,
+    <span class="key">"Razon_social"</span>: <span class="value">"OPERADORA HOTELERA AGS DTL S. DE R.L. DE C.V. SC DE RL DE CV"</span>,
+    <span class="key">"Clase_actividad"</span>: <span class="value">"Hoteles con otros servicios integrados"</span>,
+    <span class="key">"Estrato"</span>: <span class="value">"31 a 50 personas"</span>,
+    <span class="key">"Tipo_vialidad"</span>: <span class="value">"CALLE"</span>,
+    <span class="key">"Calle"</span>: <span class="value">"GENERAL IGNACIO ZARAGOZA"</span>,
+    <span class="key">"Num_Exterior"</span>: <span class="value">"103"</span>,
+    <span class="key">"Num_Interior"</span>: <span class="value">""</span>,
+    <span class="key">"Colonia"</span>: <span class="value">"LOS ARELLANO"</span>,
+    <span class="key">"CP"</span>: <span class="value">"20290"</span>,
+    <span class="key">"Ubicacion"</span>: <span class="value">"AGUASCALIENTES, Aguascalientes, AGUASCALIENTES"</span>,
+    <span class="key">"Telefono"</span>: <span class="value">""</span>,
+    <span class="key">"Correo_e"</span>: <span class="value">""</span>,
+    <span class="key">"Sitio_internet"</span>: <span class="value">""</span>,
+    <span class="key">"Tipo"</span>: <span class="value">"Fijo"</span>,
+    <span class="key">"Longitud"</span>: <span class="value">"-102.28521368"</span>,
+    <span class="key">"Latitud"</span>: <span class="value">"21.81024256"</span>,
+    <span class="key">"tipo_corredor_industrial"</span>: <span class="value">""</span>,
+    <span class="key">"nom_corredor_industrial"</span>: <span class="value">""</span>,
+    <span class="key">"numero_local"</span>: <span class="value">""</span>
+  <span class="symbol">}</span>
+<span class="symbol">]</span>
+ </pre>
+                                    </div>
+
+                                    <p >
+                                        A continuación se explica el orden de los valores devueltos: <br>
+                                   
+                                        <br>Campo 1: Clave CLEE
+										<br>Campo 2: Id de establecimiento
+                                        <br>Campo 3: Nombre del establecimiento
+                                        <br>Campo 4: Razón social
+                                        <br>Campo 5: Clase de la actividad
+                                        <br>Campo 6: Estrato (Personal ocupado)
+                                        <br>Campo 7: Tipo de la vialidad
+                                        <br>Campo 8: Calle
+                                        <br>Campo 9: Número exterior
+                                        <br>Campo 10: Número interior
+                                        <br>Campo 11: Colonia
+                                        <br>Campo 12: Código postal
+                                        <br>Campo 13: Localidad, municipio y entidad federativa
+                                        <br>Campo 14: Teléfono
+                                        <br>Campo 15: Correo electrónico
+                                        <br>Campo 16: Página de internet
+                                        <br>Campo 17: Tipo de establecimiento
+                                        <br>Campo 18 Longitud
+                                        <br>Campo 19: Latitud
+					                    <br>Campo 20: Centro comercial
+					                    <br>Campo 21: Tipo de centro comercial
+					                    <br>Campo 22: Número de local
+                                    
+                                    <h3 style="background:transparent;color:#333;padding-left:0" >Ficha</h3>
+                                    <p >Para el método de Ficha se hace de la siguiente manera:</p>
+                                    <div style="width:100%" class="mensajes">    
+        <div class="sideR">
+            <div class="contenedor">              
+                    <div  style="width:100%" class="text"><b> https://www.inegi.org.mx/app/api/denue/v1/consulta/Ficha/34185/[aquí va tu Token]</b> </div> 
+             </div>
+        </div>
+    </div> 
+	</br>
+                                    <p >Estos son los datos que regresa la URL anterior:</p>
+                                   <!-- <img class="img-responsive" src="/servicios/img/denueex2.png" alt="" tabindex="495" aria-label="imagen alusiva de los datos que regresa la URL anterior"> -->
+
+
+<div class="json-container ">
+    <pre class="syntaxhighlighter  js ">
+<span class="symbol">[</span>
+  <span class="symbol">{</span>
+    <span class="key">"CLEE"</span>: <span class="value">"01001722514004531"</span>,
+    <span class="key">"Id"</span>: <span class="value">"34185"</span>,
+    <span class="key">"Nombre"</span>: <span class="value">"LONCHERÍA LOS CUATES"</span>,
+    <span class="key">"Razon_social"</span>: <span class="value">""</span>,
+    <span class="key">"Clase_actividad"</span>: <span class="value">"Restaurantes con servicio de preparación de tacos y tortas"</span>,
+    <span class="key">"Estrato"</span>: <span class="value">"0 a 5 personas"</span>,
+    <span class="key">"Tipo_vialidad"</span>: <span class="value">"CALLE"</span>,
+    <span class="key">"Calle"</span>: <span class="value">"INEGI"</span>,
+    <span class="key">"Num_Exterior"</span>: <span class="value">"201"</span>,
+    <span class="key">"Num_Interior"</span>: <span class="value">""</span>,
+    <span class="key">"Colonia"</span>: <span class="value">"JARDIN DE LAS BUGAMBILIAS"</span>,
+    <span class="key">"CP"</span>: <span class="value">"20280"</span>,
+    <span class="key">"Ubicacion"</span>: <span class="value">"AGUASCALIENTES, Aguascalientes, AGUASCALIENTES"</span>,
+    <span class="key">"Telefono"</span>: <span class="value">"4492214831"</span>,
+    <span class="key">"Correo_e"</span>: <span class="value">""</span>,
+    <span class="key">"Sitio_internet"</span>: <span class="value">""</span>,
+    <span class="key">"Tipo"</span>: <span class="value">"Fijo"</span>,
+    <span class="key">"Longitud"</span>: <span class="value">"-102.28485913"</span>,
+    <span class="key">"Latitud"</span>: <span class="value">"21.85796749"</span>,
+    <span class="key">"CentroComercial"</span>: <span class="value">""</span>,
+    <span class="key">"TipoCentroComercial"</span>: <span class="value">""</span>,
+    <span class="key">"NumLocal"</span>: <span class="value">""</span>
+  <span class="symbol">}</span>
+<span class="symbol">]</span>
+    </pre>
+</div>
+
+
+
+
+
+								 <br><br>
+                                    <p >
+                                        A continuación se explica el orden de los valores devueltos:  <br>
+										
+										<br>Campo 1: Clave CLEE
+                                        <br>Campo 2: Id de establecimiento
+                                        <br>Campo 3: Nombre del establecimiento
+                                        <br>Campo 4: Razón social
+                                        <br>Campo 5: Clase de la actividad económica
+                                        <br>Campo 6: Estrato (Personal ocupado)
+                                        <br>Campo 7: Tipo de la vialidad
+                                        <br>Campo 8: Calle
+                                        <br>Campo 9: Número exterior
+                                        <br>Campo 10: Número interior
+                                        <br>Campo 11: Colonia
+                                        <br>Campo 12: Código postal
+                                        <br>Campo 13: Localidad, municipio y entidad federativa
+                                        <br>Campo 14: Teléfono
+                                        <br>Campo 15: Correo electrónico
+                                        <br>Campo 16: Página de internet
+                                        <br>Campo 17: Tipo de establecimiento
+                                        <br>Campo 18: Longitud
+                                        <br>Campo 19: Latitud
+                                        <br>Campo 20: Centro comercial
+                                        <br>Campo 21: Tipo de centro comercial
+                                        <br>Campo 22: Número de local
+                                    </p>
+									
+									  <h3 style="background:transparent;color:#333;padding-left:0" >Nombre</h3>
+                                    <p >Para el método de Nombre se hace de la siguiente manera:</p>
+                                    <div style="width:100%" class="mensajes">    
+        <div class="sideR">
+            <div class="contenedor">              
+                    <div  style="width:100%" class="text"><b >https://www.inegi.org.mx/app/api/denue/v1/consulta/Nombre/MARRIOTT/1/1/10/[aquí va tu Token]</b> </div> 
+             </div>
+        </div>
+    </div> 
+	</br>
+                                    <p >Estos son los datos que regresa la URL anterior:</p>
+									  <!--    <img class="img-responsive" src="/servicios/img/denueex3.png" alt="" tabindex="501" aria-label="imagen alusiva de los datos que regresa la URL anterior"> -->
+									  <br><br>
+									  <div class="json-container ">
+    <pre class="syntaxhighlighter  js">
+<span class="symbol">[</span>
+  <span class="symbol">{</span>
+    <span class="key">"CLEE"</span>: <span class="value">"01001721112000684"</span>,
+    <span class="key">"Id"</span>: <span class="value">"9321560"</span>,
+    <span class="key">"Nombre"</span>: <span class="value">"HOTEL FAIRFIELD INN SUITES MARRIOT"</span>,
+    <span class="key">"Razon_social"</span>: <span class="value">"OPERADORA HOTELERA AGS DTL S. DE R.L. DE C.V. SC DE RL DE CV"</span>,
+    <span class="key">"Clase_actividad"</span>: <span class="value">"Hoteles con otros servicios integrados"</span>,
+    <span class="key">"Estrato"</span>: <span class="value">"31 a 50 personas"</span>,
+    <span class="key">"Tipo_vialidad"</span>: <span class="value">"CALLE"</span>,
+    <span class="key">"Calle"</span>: <span class="value">"GENERAL IGNACIO ZARAGOZA"</span>,
+    <span class="key">"Num_Exterior"</span>: <span class="value">"103"</span>,
+    <span class="key">"Num_Interior"</span>: <span class="value">""</span>,
+    <span class="key">"Colonia"</span>: <span class="value">"LOS ARELLANO"</span>,
+    <span class="key">"CP"</span>: <span class="value">"20290"</span>,
+    <span class="key">"Ubicacion"</span>: <span class="value">"AGUASCALIENTES, Aguascalientes, AGUASCALIENTES"</span>,
+    <span class="key">"Telefono"</span>: <span class="value">""</span>,
+    <span class="key">"Correo_e"</span>: <span class="value">""</span>,
+    <span class="key">"Sitio_internet"</span>: <span class="value">""</span>,
+    <span class="key">"Tipo"</span>: <span class="value">"Fijo"</span>,
+    <span class="key">"Longitud"</span>: <span class="value">"-102.28521368"</span>,
+    <span class="key">"Latitud"</span>: <span class="value">"21.81024256"</span>,
+    <span class="key">"tipo_corredor_industrial"</span>: <span class="value">""</span>,
+    <span class="key">"nom_corredor_industrial"</span>: <span class="value">""</span>,
+    <span class="key">"numero_local"</span>: <span class="value">""</span>
+  <span class="symbol">}</span>
+<span class="symbol">]</span>
+ </pre>
+</div>
+									    <p >
+                                        A continuación se explica el orden de los valores devueltos:  <br>
+										
+										<br>Campo 1: Clave CLEE
+                                        <br>Campo 2: Id de establecimiento
+                                        <br>Campo 3: Nombre del establecimiento
+                                        <br>Campo 4: Razón social
+                                        <br>Campo 5: Clase de la actividad económica
+                                        <br>Campo 6: Estrato (Personal ocupado)
+                                        <br>Campo 7: Tipo de la vialidad
+                                        <br>Campo 8: Calle
+                                        <br>Campo 9: Número exterior
+                                        <br>Campo 10: Número interior
+					                    <br>Campo 11: Colonia			
+                                        <br>Campo 12: Código postal                                        
+                                        <br>Campo 13: Localidad, municipio y entidad federativa
+                                        <br>Campo 14: Teléfono
+                                        <br>Campo 15: Correo electrónico
+                                        <br>Campo 16: Página de internet
+                                        <br>Campo 17: Tipo de establecimiento
+                                        <br>Campo 18: Longitud
+                                        <br>Campo 19: Latitud
+                                        <br>Campo 20: Tipo de corredor industrial
+                                        <br>Campo 21: Nombre del corredor industrial
+                                        <br>Campo 22: Número de local
+                                    </p>						      
+
+									
+					 <h3 style="background:transparent;color:#333;padding-left:0" >BuscarEntidad</h3>
+                                    <p >Para el método de BuscarEntidad se hace de la siguiente manera:</p>
+                                    <div style="width:100%" class="mensajes">    
+        <div class="sideR">
+            <div class="contenedor">              
+                    <div  style="width:100%" class="text"><b >https://www.inegi.org.mx/app/api/denue/v1/consulta/BuscarEntidad/restaurantes/14/1/10/[Aquí va tu token]</b></div> 
+             </div>
+        </div>
+    </div> 
+	</br>
+                                    <p >Estos son los datos que regresa la URL anterior:</p>
+									   <!--   <img class="img-responsive" src="/servicios/img/denueex4.png" alt="" tabindex="507" aria-label="imagen alusiva de los datos que regresa la URL anterior">-->
+	<div class="json-container ">
+<pre class="syntaxhighlighter  js">
+ <span class="symbol">[</span>
+   <span class="symbol">{</span>
+     <span class="key">"CLEE"</span>: <span class="value">"01001462112003932"</span>,
+     <span class="key">"Id"</span>: <span class="value">"6846393"</span>,
+     <span class="key">"Nombre"</span>: <span class="value">"50PJ1 RANCHO SANTA MONICA AGU"</span>,
+     <span class="key">"Razon_social"</span>: <span class="value">"CADENA COMERCIAL OXXO SA DE CV"</span>,
+     <span class="key">"Clase_actividad"</span>: <span class="value">"Comercio al por menor en minisupers"</span>,
+     <span class="key">"Estrato"</span>: <span class="value">"6 a 10 personas"</span>,
+     <span class="key">"Tipo_vialidad"</span>: <span class="value">"AVENIDA"</span>,
+     <span class="key">"Calle"</span>: <span class="value">"SAN ANTONIO"</span>,
+     <span class="key">"Num_Exterior"</span>: <span class="value">"3"</span>,
+     <span class="key">"Num_Interior"</span>: <span class="value">""</span>,
+     <span class="key">"Colonia"</span>: <span class="value">"SANTA MONICA"</span>,
+     <span class="key">"CP"</span>: <span class="value">"20342"</span>,
+     <span class="key">"Ubicacion"</span>: <span class="value">"AGUASCALIENTES, Aguascalientes, AGUASCALIENTES"</span>,
+     <span class="key">"Telefono"</span>: <span class="value">""</span>,
+     <span class="key">"Correo_e"</span>: <span class="value">"ATENCIONCLIENTES@OXXO.COM"</span>,
+     <span class="key">"Sitio_internet"</span>: <span class="value">"WWW.OXXO.COM"</span>,
+     <span class="key">"Tipo"</span>: <span class="value">"Fijo"</span>,
+     <span class="key">"Longitud"</span>: <span class="value">"-102.31627040"</span>,
+     <span class="key">"Latitud"</span>: <span class="value">"21.83731462"</span>,
+     <span class="key">"tipo_corredor_industrial"</span>: <span class="value">""</span>,
+     <span class="key">"nom_corredor_industrial"</span>: <span class="value">""</span>,
+     <span class="key">"numero_local"</span>: <span class="value">""</span>
+   <span class="symbol">}</span>
+ <span class="symbol">]</span>
+           </pre>
+   </div>
+
+										  <br><br>
+									    <p >
+                                        A continuación se explica el orden de los valores devueltos:  <br>
+										<br>Campo 1: Clave CLEE
+                                        <br>Campo 2: Id de establecimiento
+                                        <br>Campo 3: Nombre del establecimiento
+                                        <br>Campo 4: Razón social
+                                        <br>Campo 5: Clase de la actividad
+                                        <br>Campo 6: Estrato (Personal ocupado)
+                                        <br>Campo 7: Tipo de la vialidad
+                                        <br>Campo 8: Calle
+                                        <br>Campo 9: Número exterior
+                                        <br>Campo 10: Número interior
+					<br>Campo 11: Colonia
+                                        <br>Campo 12: Código postal                                        
+                                        <br>Campo 13: Localidad, municipio y entidad federativa
+                                        <br>Campo 14: Teléfono
+                                        <br>Campo 15: Correo electrónico
+                                        <br>Campo 16: Página de internet
+                                        <br>Campo 17: Tipo de establecimiento
+                                        <br>Campo 18: Longitud
+                                        <br>Campo 19: Latitud
+                                    </p>			
+						
+                                 <h3 style="background:transparent;color:#333;padding-left:0" >BuscarAreaAct</h3>
+					<p>Para el método de BuscarAreaAct se hace de la siguiente manera:</p>	
+					  <div style="width:100%" class="mensajes">    
+        <div class="sideR">
+            <div class="contenedor">              
+                    <div  style="width:100%" class="text"><b>https://www.inegi.org.mx/app/api/denue/v1/consulta/BuscarAreaAct/01/0/0/0/0/0/0/0/0/oxxo/1/15/0/[Aquí va tu token]</b> </div> 
+             </div>
+        </div>
+    </div> 
+	</br>
+						 <p >Estos son los datos que regresa la URL anterior:</p>
+						<!-- <img class="img-responsive" src="/servicios/img/APIBuscar_AEAG.PNG" alt="" tabindex="507" aria-label="imagen alusiva de los datos que regresa la URL anterior"> -->
+					
+
+
+          <div class="json-container">
+<pre class="syntaxhighlighter  js">
+<span class="symbol">[</span>
+    <span class="symbol">{</span>
+         <span class="key">"CLEE"</span>: <span class="value">"01001462112003932"</span>,
+         <span class="key">"Id"</span>: <span class="value">"6846393"</span>,
+         <span class="key">"Nombre"</span>: <span class="value">"50PJ1 RANCHO SANTA MONICA AGU"</span>,
+         <span class="key">"Razon_social"</span>: <span class="value">"CADENA COMERCIAL OXXO SA DE CV"</span>,
+         <span class="key">"Clase_actividad"</span>: <span class="value">"Comercio al por menor en minisupers"</span>,
+         <span class="key">"Estrato"</span>: <span class="value">"6 a 10 personas"</span>,
+         <span class="key">"Tipo_vialidad"</span>: <span class="value">"AVENIDA"</span>,
+         <span class="key">"Calle"</span>: <span class="value">"SAN ANTONIO"</span>,
+         <span class="key">"Num_Exterior"</span>: <span class="value">"3"</span>,
+         <span class="key">"Num_Interior"</span>: <span class="value">""</span>,
+         <span class="key">"Colonia"</span>: <span class="value">"SANTA MONICA"</span>,
+         <span class="key">"CP"</span>: <span class="value">"20342"</span>,
+         <span class="key">"Ubicacion"</span>: <span class="value">"AGUASCALIENTES, Aguascalientes, AGUASCALIENTES"</span>,
+         <span class="key">"Telefono"</span>: <span class="value">""</span>,
+         <span class="key">"Correo_e"</span>: <span class="value">"ATENCIONCLIENTES@OXXO.COM"</span>,
+         <span class="key">"Sitio_internet"</span>: <span class="value">"WWW.OXXO.COM"</span>,
+         <span class="key">"Tipo"</span>: <span class="value">"Fijo"</span>,
+         <span class="key">"Longitud"</span>: <span class="value">"-102.31627040"</span>,
+         <span class="key">"Latitud"</span>: <span class="value">"21.83731462"</span>,
+         <span class="key">"tipo_corredor_industrial"</span>: <span class="value">""</span>,
+         <span class="key">"nom_corredor_industrial"</span>: <span class="value">""</span>,
+         <span class="key">"numero_local"</span>: <span class="value">""</span>,
+         <span class="key">"AGEB"</span>: <span class="value">"401A"</span>,
+         <span class="key">"Manzana"</span>: <span class="value">"009"</span>,
+         <span class="key">"CLASE_ACTIVIDAD_ID"</span>: <span class="value">"462112"</span>,
+         <span class="key">"EDIFICIO_PISO"</span>: <span class="value">""</span>,
+         <span class="key">"SECTOR_ACTIVIDAD_ID"</span>: <span class="value">"46"</span>,
+         <span class="key">"SUBSECTOR_ACTIVIDAD_ID"</span>: <span class="value">"462"</span>,
+         <span class="key">"RAMA_ACTIVIDAD_ID"</span>: <span class="value">"4621"</span>,
+         <span class="key">"SUBRAMA_ACTIVIDAD_ID"</span>: <span class="value">"46211"</span>,
+         <span class="key">"EDIFICACION"</span>: <span class="value">""</span>,
+         <span class="key">"Tipo_Asentamiento"</span>: <span class="value">"COLONIA"</span>,
+         <span class="key">"Fecha_Alta"</span>: <span class="value">"2018-03"</span>,
+         <span class="key">"AreaGeo"</span>: <span class="value">"010010001"</span>
+    <span class="symbol">}</span>
+<span class="symbol">]</span>
+</pre>
+                        </div>
+
+
+						
+						
+						
+						 <br>
+						 <br>
+						  <p>
+                            A continuación se lista el orden de los valores devueltos:  <br>
+							
+							<br>Campo 1: Clave CLEE
+                            <br>Campo 2: Id de establecimiento
+                            <br>Campo 3: Nombre del establecimiento
+                            <br>Campo 4: Razón social
+                            <br>Campo 5: Clase de la actividad económica
+                            <br>Campo 6: Estrato (Personal ocupado)
+                            <br>Campo 7: Tipo de la vialidad
+                            <br>Campo 8: Calle
+                            <br>Campo 9: Número exterior
+                            <br>Campo 10: Número interior
+					        <br>Campo 11: Colonia
+                            <br>Campo 12: Código postal                                        
+                            <br>Campo 13: Localidad, municipio y entidad federativa
+                            <br>Campo 14: Teléfono
+                            <br>Campo 15: Correo electrónico
+                            <br>Campo 16: Página de internet
+					        <br>Campo 17: Tipo de establecimiento
+					        <br>Campo 18: Longitud	
+					        <br>Campo 19: Latitud
+                            <br>Campo 20: Tipo de corredor industrial
+					        <br>Campo 21: Nombre del corredor industrial
+                            <br>Campo 22: Número de local		
+                            <br>Campo 23: AGEB										
+					        <br>Campo 24: Manzana
+							<br>Campo 25: Edificio
+                            <br>Campo 26: Id clase de la actividad económica					        
+                            <br>Campo 27: Id sector de la actividad económica
+                            <br>Campo 28: Id subsector de la actividad económica
+                            <br>Campo 29: Id rama de la actividad económica									  
+					    
+                          </p>
+						 
+					
+						    <h3 style="background:transparent;color:#333;padding-left:0" >BuscarAreaActEstr</h3>
+					<p >Para el método de BuscarAreaAct se hace de la siguiente manera:</p>	
+					  <div style="width:100%" class="mensajes">    
+        <div class="sideR">
+            <div class="contenedor">              
+                    <div  style="width:100%" class="text"><b >https://www.inegi.org.mx/app/api/denue/v1/consulta/BuscarAreaActEstr/01/0/0/0/0/0/0/0/0/oxxo/1/15/0/1/[Aquí va tu token]</b> </div> 
+             </div>
+        </div>
+    </div> 
+	</br>
+						 <p tabindex="506">Estos son los datos que regresa la URL anterior:</p>
+						<!-- <img class="img-responsive" src="/servicios/img/APIBuscar_AEAG.PNG" alt="" tabindex="507" aria-label="imagen alusiva de los datos que regresa la URL anterior"> -->
+						
+						 <br>
+						 <br>
+						 
+		  <div class="json-container">
+ <pre class="syntaxhighlighter  js">
+ <span class="symbol">[</span>
+     <span class="symbol">{</span>
+            <span class="key">"CLEE"</span>: <span class="value">"01001462112003932"</span>,
+            <span class="key">"Id"</span>: <span class="value">"6846393"</span>,
+            <span class="key">"Nombre"</span>: <span class="value">"50PJ1 RANCHO SANTA MONICA AGU"</span>,
+            <span class="key">"Razon_social"</span>: <span class="value">"CADENA COMERCIAL OXXO SA DE CV"</span>,
+            <span class="key">"Clase_actividad"</span>: <span class="value">"Comercio al por menor en minisupers"</span>,
+            <span class="key">"Estrato"</span>: <span class="value">"6 a 10 personas"</span>,
+            <span class="key">"Tipo_vialidad"</span>: <span class="value">"AVENIDA"</span>,
+            <span class="key">"Calle"</span>: <span class="value">"SAN ANTONIO"</span>,
+            <span class="key">"Num_Exterior"</span>: <span class="value">"3"</span>,
+            <span class="key">"Num_Interior"</span>: <span class="value">""</span>,
+            <span class="key">"Colonia"</span>: <span class="value">"SANTA MONICA"</span>,
+            <span class="key">"CP"</span>: <span class="value">"20342"</span>,
+            <span class="key">"Ubicacion"</span>: <span class="value">"AGUASCALIENTES, Aguascalientes, AGUASCALIENTES"</span>,
+            <span class="key">"Telefono"</span>: <span class="value">""</span>,
+            <span class="key">"Correo_e"</span>: <span class="value">"ATENCIONCLIENTES@OXXO.COM"</span>,
+            <span class="key">"Sitio_internet"</span>: <span class="value">"WWW.OXXO.COM"</span>,
+            <span class="key">"Tipo"</span>: <span class="value">"Fijo"</span>,
+            <span class="key">"Longitud"</span>: <span class="value">"-102.31627040"</span>,
+            <span class="key">"Latitud"</span>: <span class="value">"21.83731462"</span>,
+            <span class="key">"tipo_corredor_industrial"</span>: <span class="value">""</span>,
+            <span class="key">"nom_corredor_industrial"</span>: <span class="value">""</span>,
+            <span class="key">"numero_local"</span>: <span class="value">""</span>,
+            <span class="key">"AGEB"</span>: <span class="value">"401A"</span>,
+            <span class="key">"Manzana"</span>: <span class="value">"009"</span>,
+            <span class="key">"CLASE_ACTIVIDAD_ID"</span>: <span class="value">"462112"</span>,
+            <span class="key">"EDIFICIO_PISO"</span>: <span class="value">""</span>,
+            <span class="key">"SECTOR_ACTIVIDAD_ID"</span>: <span class="value">"46"</span>,
+            <span class="key">"SUBSECTOR_ACTIVIDAD_ID"</span>: <span class="value">"462"</span>,
+            <span class="key">"RAMA_ACTIVIDAD_ID"</span>: <span class="value">"4621"</span>,
+            <span class="key">"SUBRAMA_ACTIVIDAD_ID"</span>: <span class="value">"46211"</span>,
+            <span class="key">"EDIFICACION"</span>: <span class="value">""</span>,
+            <span class="key">"Tipo_Asentamiento"</span>: <span class="value">"COLONIA"</span>,
+            <span class="key">"Fecha_Alta"</span>: <span class="value">"2018-03"</span>,
+            <span class="key">"AreaGeo"</span>: <span class="value">"010010001"</span>
+      <span class="symbol">}</span>
+     <span class="symbol">]</span>
+ </pre>
+                        </div>
+						 
+						  <p >
+                            A continuación se lista el orden de los valores devueltos:  <br>
+							
+							<br>Campo 1: Clave CLEE
+                            <br>Campo 2: Id de establecimiento
+                            <br>Campo 3: Nombre del establecimiento
+                            <br>Campo 4: Razón social
+                            <br>Campo 5: Clase de la actividad económica
+                            <br>Campo 6: Estrato (Personal ocupado)
+                            <br>Campo 7: Tipo de la vialidad
+                            <br>Campo 8: Calle
+                            <br>Campo 9: Número exterior
+                            <br>Campo 10: Número interior
+					        <br>Campo 11: Colonia
+                            <br>Campo 12: Código postal                                        
+                            <br>Campo 13: Localidad, municipio y entidad federativa
+                            <br>Campo 14: Teléfono
+                            <br>Campo 15: Correo electrónico
+                            <br>Campo 16: Página de internet
+					        <br>Campo 17: Tipo de establecimiento
+					        <br>Campo 18: Longitud	
+					        <br>Campo 19: Latitud
+                            <br>Campo 20: Tipo de corredor industrial
+					        <br>Campo 21: Nombre del corredor industrial
+                            <br>Campo 22: Número de local		
+                            <br>Campo 23: AGEB										
+					        <br>Campo 24: Manzana
+							<br>Campo 25: Id clase de la actividad económica
+                            <br>Campo 26: Número de piso del edificio				        
+                            <br>Campo 27: Id sector de la actividad económica
+                            <br>Campo 28: Id subsector de la actividad económica
+                            <br>Campo 29: Id rama de la actividad económica									  
+							<br>Campo 30: Id subrama de la actividad económica	
+                            <br>Campo 31: Edificio
+							<br>Campo 32: Tipo de asentamiento
+							<br>Campo 33: Fecha de alta del establecimiento
+							<br>Campo 34: Clave del área geográfica
+							
+ 						
+					    
+                          </p>
+						  
+						    <h3 style="background:transparent;color:#333;padding-left:0" >Cuantificar</h3>
+					<p >Para el método de Cuantificar se hace de la siguiente manera:</p>	
+					  <div style="width:100%" class="mensajes">    
+        <div class="sideR">
+            <div class="contenedor">              
+                    <div  style="width:100%" class="text"><b >https://www.inegi.org.mx/app/api/denue/v1/consulta/Cuantificar/111,112/01001,01005/0/[Aquí va tu token]</b> </div> 
+             </div>
+        </div>
+    </div> 
+	</br>
+						 <p >Estos son los datos que regresa la URL anterior:</p>
+						<!-- <img class="img-responsive" src="/servicios/img/ApiCuantificar.PNG" alt="" tabindex="507" aria-label="imagen alusiva de los datos que regresa la URL anterior"> -->
+						
+						 <br>
+						 <br>
+						 <div class="json-container">
+<pre class="syntaxhighlighter  js">
+<span class="symbol">[</span>
+  <span class="symbol">{</span>
+       <span class="key">"AE"</span>: <span class="value">"111"</span>,
+       <span class="key">"AG"</span>: <span class="value">"01001"</span>,
+       <span class="key">"Total"</span>: <span class="value">"0"</span>
+       <span class="symbol">}</span>,
+       <span class="symbol">{</span>
+       <span class="key">"AE"</span>: <span class="value">"111"</span>,
+       <span class="key">"AG"</span>: <span class="value">"01005"</span>,
+       <span class="key">"Total"</span>: <span class="value">"0"</span>
+       <span class="symbol">}</span>,
+       <span class="symbol">{</span>
+       <span class="key">"AE"</span>: <span class="value">"112"</span>,
+       <span class="key">"AG"</span>: <span class="value">"01001"</span>,
+       <span class="key">"Total"</span>: <span class="value">"4"</span>
+       <span class="symbol">}</span>,
+       <span class="symbol">{</span>
+       <span class="key">"AE"</span>: <span class="value">"112"</span>,
+       <span class="key">"AG"</span>: <span class="value">"01005"</span>,
+       <span class="key">"Total"</span>: <span class="value">"1"</span>
+  <span class="symbol">}</span>
+<span class="symbol">]</span>
+</pre>
+</div>
+						  <p >
+                            A continuación se lista el orden de los valores devueltos:  <br>
+                            <br>Campo 1: Id de la actividad económica
+                            <br>Campo 2: Clave del área geográfica
+                            <br>Campo 3: Total de establecimientos por área geográfica, actividad económica y estrato especificado
+                           
+                     </p>
+						</br>
+                                    <h5 id="preguntas" >Preguntas</h5>
+                                    <div class="col-md-5">
+                                        <img class="img-responsive" src="/img/sitio/pd_lap.jpg" alt="">
+                                    </div>
+                                    <div class="col-md-7">
+                                        <div class="pad20">
+
+                                            <form action="">
+                                                <div class="form-group">
+                                                    <label for="email">E-mail</label>
+                                                    <input id="email"  type="email" class="form-control" placeholder="E-mail" >
+                                                </div>
+                                                <div class="form-group">
+                                                    <label for="Pregunta">Pregunta</label>
+                                                    <textarea name="" id="Pregunta" cols="20" rows="5" class="form-control" placeholder="Tu pregunta" ></textarea>
+                                                </div>
+                                                <button class="btn btn-default"  aria-label="Enviar pregunta" role="button">Enviar</button>
+
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div><!--deesdd-->                            
+                        </div><!--guia desarrolladores-->
+                            <div role="tabpanel" class="tab-pane" id="settings">
+                                <div class="pad20 temMenuDes">
+                                    <h5 style="color:#2279c0" >Ejemplos</h5>
+                                    <ul class="lista-temas">
+                                        <li>
+                                            <span class="inegi-dot no-child "></span><a id="aEjm1" class="mapEj" href="javascript:$('#tituloEjemplo').html('Obtener un listado de establecimientos dada una condición, latitud y longitud y un radio a la redonda en metros'); $('#frmEjemplo').attr('src','/servicios//ejemplos/denue_busqueda/ejemplo.html');$('#accordionBusqueda').css('display','');$('#accordionBusquedaEntidad').css('display','none');$('#accordionNombre').css('display','none');$('#accordionFicha').css('display','none');$('#acordionCodEjm1').css('display',''); $('#acordionCodEjm2').css('display','none');$('#acordionCodEjm3').css('display','none'); $('#acordionCodEjm4').css('display','none'); " >
+    Obtener un listado de establecimientos dada una condición, latitud y longitud y un radio a la redonda en metros
+</a>
+                                        </li>
+                                        <li>
+                                            <span class="inegi-dot no-child "></span><a class="mapEj" href="javascript:$('#tituloEjemplo').html('Mostrar un establecimiento en un punto geográfico y su ficha en Google Maps'); $('#frmEjemplo').attr('src','/servicios/ejemplos/denue_mapa/ejemplo.html');$('#accordionBusqueda').css('display','none');$('#accordionBusquedaEntidad').css('display','none');$('#accordionNombre').css('display','none');$('#accordionFicha').css('display','');$('#acordionCodEjm1').css('display','none'); $('#acordionCodEjm2').css('display','');$('#acordionCodEjm3').css('display','none'); $('#acordionCodEjm4').css('display','none');" >
+    Mostrar un establecimiento en un punto geográfico y su ficha en Google Maps
+</a>
+                                        </li>
+							<li>
+                                            <span class="inegi-dot no-child "></span><a class="aEjm1" href="javascript:$('#tituloEjemplo').html('Obtener un listado de establecimientos dada una descripción del nombre del establecimiento o razón social, clave de entidad federativa, número de registro inicial y número de registro final.'); $('#frmEjemplo').attr('src','/servicios//ejemplos/denue_nombre/ejemplo_3.html');$('#accordionNombre').css('display','');$('#accordionBusquedaEntidad').css('display','none');$('#accordionBusqueda').css('display','none');$('#accordionFicha').css('display','none');$('#acordionCodEjm1').css('display','none'); $('#acordionCodEjm2').css('display','none');$('#acordionCodEjm3').css('display',''); $('#acordionCodEjm4').css('display','none');" >
+    Obtener un listado de establecimientos dada una descripción del nombre del establecimiento o razón social, clave de entidad federativa, número de registro inicial y número de registro final.
+</a>
+                                        </li>	
+                                        		<li>
+                                            <span class="inegi-dot no-child "></span><a class="aEjm1" href="javascript:$('#tituloEjemplo').html('Obtener un listado de establecimientos dada una condición, clave de entidad , número de registro inicial y número de registro final.'); $('#frmEjemplo').attr('src','/servicios//ejemplos/denue_Entidad/ejemplo_4.html');$('#accordionBusquedaEntidad').css('display',''); $('#accordionBusqueda').css('display','none');$('#accordionNombre').css('display','none');$('#accordionFicha').css('display','none');$('#acordionCodEjm1').css('display','none'); $('#acordionCodEjm2').css('display','none');$('#acordionCodEjm3').css('display','none'); $('#acordionCodEjm4').css('display','none');" >
+                                          Obtener un listado de establecimientos dada una condición, clave de entidad , número de registro inicial y número de registro final.
+                                           </a>
+                                        </li>											
+										
+										
+										
+                                    </ul>
+                                    <h5 class="tit-fuentep padd10" id="tituloEjemplo" >Obtener un listado de establecimientos dada una condición, latitud y longitud y un radio a la redonda en metros</h5>
+ <iframe id="frmEjemplo" src="/servicios//ejemplos/denue_busqueda/ejemplo.html" title="listado de establecimientos dada una condición, latitud y longitud y un radio a la redonda en metros" style="float:left; height:520px; width:100%;" frameborder="0" ></iframe>
+                                    <h5 >Código</h5>
+									<!--accordion búsqueda-->
+                                    <div class="panel-group" id="accordionBusqueda" role="tablist" aria-multiselectable="true">
+                                        <div class="panel panel-default">
+                                            <div class="panel-heading" role="tab" id="headingOne">
+                                                <h5 class="panel-title">
+                                                    <a role="button" data-toggle="collapse" data-parent="#accordionBusqueda" href="#collapseOne" aria-expanded="true" aria-controls="collapseOne"  aria-label=" el código html es  html,  head,   style, body,  table{  background-color: #ffffff;  font-family: Arial, Helvetica, sans-serif;   font-size: 9pt;  font-weight: normal;   text-decoration: none;   color: #000000}  /style,    script src=../js/jquery-1.11.1.min.js   type=text/javascript   /script,  script src=../js/apiDenue.js  /script,  /head,  body,   div,   div id=tabDenue    /div,    input type=button onclick   =  llamarApiDenueBus();   value=  Ver ficha,   Condicin:  input style=   max-width:120px   type= text  id= condi  value=  camiones,   Latitud: input style= max-width:120px;    type=  text   id= lat    value=21.85717833,   Longitud:  input style=  max-width:120px;   type=   text    id=lon value=-102.28487238,    Metros: input style=  max-width:120px   type= text  id= mts  value= 230     /div       /body   /html	">
+                                                        Html
+                                                    </a>
+                                                </h5>
+                                            </div>
+ <div id="collapseOne" class="panel-collapse collapse in" role="tabpanel" aria-labelledby="headingOne">
+                                                <div class="panel-body">
+                                                    <pre class="brush: xml">
+&lt;html&gt;
+    &lt;head&gt;
+	&lt;title&gt;Ejemplo &lt;/title&gt;
+    &lt;link&gt; href="/estilos/sitio/con_sitio.min.css" rel="stylesheet" &lt;/link&gt;
+  &lt;link&gt; rel="stylesheet" href="/estilos/sitio/plantillas.min.css"  &lt;/link&gt;
+  &lt;link&gt; href="/componentes/espacio/v2/estilos/ol.css" rel="stylesheet"  &lt;/link&gt;
+  &lt;link&gt; href="/componentes/espacio/v2/estilos/ol.popup.css" rel="stylesheet"  &lt;/link&gt;
+  &lt;link&gt; href="/componentes/espacio/v2/estilos/ol3-contextmenu.min.css" rel="stylesheet" &lt;/link&gt;
+  &lt;link&gt; href="/componentes/espacio/v2/estilos/style.css" rel="stylesheet" &lt;/link&gt;
+ &lt;script&gt; src="/componentes/espacio/v2/scripts/jquery.js">     &lt;/script&gt;
+ &lt;script&gt;  src="/componentes/encabezado/js/recursos.min.js">  &lt;/script&gt;
+ &lt;script&gt;  src="/componentes/espacio/v2/scripts/Loadjs.js"> &lt;/script&gt;
+ &lt;script&gt; src="js/apiDenue.js"> &lt;/script&gt;  
+ &lt;script&gt; src="js/apiDenue.js"&gt;&lt;/script&gt;
+    &lt;/head&gt;
+    &lt;body&gt;
+	 &lt;div&gt; id="disabledScreen" style="display: none;">&lt;/div&gt;
+      &lt;div&gt; class="container con_principal" id="contM">
+         &lt;div&gt; class="row">
+            &lt;div&gt; class="col-md-12" id="columna-1">
+               &lt;div&gt; class="row">
+               &lt;div&gt;  class="col-xs-12">
+                         &lt;div&gt; class="row con_desf_inf">
+                            &lt;div&gt; id="pestana" style="display:none;">
+                                &lt;script&gt; src="/componentes/pestana/js/pestana.min.js?v=1.0"> &lt;/script&gt;
+                           &lt;/div&gt;
+                                  &lt;div&gt; id="popup" class="ol-popup"> &lt;/div&gt;
+                       &lt;/div&gt;
+                    &lt;/div&gt;
+               &lt;/div&gt;
+          &lt;/div&gt;
+       &lt;/div&gt;
+    &lt;/div&gt;
+	    
+        &lt;div&gt;
+			&lt;div id="tabDenue"&gt;&lt;/div&gt;
+			&lt;label for="condi"&gt;Condici&oacute;n: &lt;/label&gt;&lt;input style="max-width:120px;" type="text" id="condi" aria-label="Condición"  value="restaurantes"  /&gt;
+			&lt;label for="lat"&gt;Latitud: &lt;/label&gt;&lt;input style="max-width:120px;" type="text" id="lat" aria-label="Latitud"  value="21.85717833"  /&gt;
+			&lt;label for="lon"&gt;Longitud: &lt;/label&gt;&lt;input style="max-width:120px;" type="text" id="lon" aria-label="Longitud"  value="-102.28487238"  /&gt;
+			&lt;label for="mts"&gt;Metros: &lt;/label&gt;&lt;input style="max-width:120px;" type="text" id="mts" aria-label="Metros"  value="300"  /&gt;
+			&lt;input type="button" onclick="llamarApiDenueBus();" value="Ver listado"  aria-label="Ver listado" /&gt;
+		&lt;div&gt;
+    &lt;/body&gt;
+&lt;/html&gt;	
+
+        </pre>
+                                                </div>
+                                            </div>
+                                        </div>
+      <div class="panel panel-default">
+                                            <div class="panel-heading" role="tab" id="headingTwo">
+                                                <h4 class="panel-title">
+                                                    <a class="collapsed" role="button" data-toggle="collapse" data-parent="#accordionBusqueda" href="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo"  >
+                                                        Javascript
+                                                    </a>
+                                                </h4>
+                                            </div>
+                                            <div id="collapseTwo" class="panel-collapse collapse" role="tabpanel" aria-labelledby="headingTwo">
+                                                <div class="panel-body">
+                                                    <pre class="brush: xml">
+													
+// Cuando ya tengas tu token reemplaza el texto 'AQUÍ_VA_TU_TOKEN' de la siguiente variable con él.
+var token = 'AQUÍ_VA_TU_TOKEN';
+		
+var urlApiBusqueda = 'https://www.inegi.org.mx/app/api/denue/v1/consulta/buscar/#condicion/#latitud,#longitud/#metros/#token;'
+var vecNombres = [
+'id de establecimiento',
+'Nombre de la unidad econ&oacute;mica:',
+'Raz&oacute;n social:',
+'Nombre de la clase de actividad:',
+'Personal ocupado (estrato):',
+'Tipo de vialidad:',
+'Nombre de la vialidad:',
+'N&uacute;mero exterior o km:',
+'N&uacute;mero o letra interior:',
+'Nombre del asentamiento humano:',
+'C&oacute;digo postal:',
+'Entidad,Municipio,Localidad:',
+'N&uacute;mero de tel&eacute;fono:',
+'Correo electr&oacute;nico:',
+'Sitio en Internet:',
+'Tipo de unidad econ&oacute;mica:',
+'Latitud:',
+'Longitud:',
+'Centro comercial:',
+'Tipo de centro comercial:',
+'N&uacute;mero de local:'];
+
+function llamarApiDenueBus(){
+	var condicion = $('#condi').val();
+	var longitud = $('#lon').val();
+	var latitud = $('#lat').val();
+	var metros = $('#mts').val();
+	var urlApiBusquedaTmp = urlApiBusqueda.replace('#condicion',condicion);
+	urlApiBusquedaTmp = urlApiBusquedaTmp.replace('#latitud',latitud);
+	urlApiBusquedaTmp = urlApiBusquedaTmp.replace('#longitud',longitud);
+	urlApiBusquedaTmp = urlApiBusquedaTmp.replace('#metros',metros);
+	urlApiBusquedaTmp = urlApiBusquedaTmp.replace('#token',token);
+	
+	$.getJSON( urlApiBusquedaTmp, function( json ) {  
+		var codHtml = '';
+		for(var i = 0; i < json.length; i++){
+		codHtml += '&lt;table style="width:50%;"&gt;';
+		codHtml += '&lt;tr&gt;&lt;th colspan="2"&gt;Establecimiento ' + (i + 1) + '&lt;/th&gt;&lt;/tr&gt;';
+		codHtml += '&lt;tr&gt;&lt;td style="width:50%;" &gt;' + vecNombres[0] + '&lt;/td&gt;&lt;td style="width:50%;"&gt;' + json[i].Id + '&lt;/td&gt;&lt;/tr&gt;'+
+		'&lt;tr&gt;&lt;td style="width:50%;" &gt;' + vecNombres[1] + '&lt;/td&gt;&lt;td style="width:50%;"&gt;' + json[i].Nombre + '&lt;/td&gt;&lt;/tr&gt;'+
+		'&lt;tr&gt;&lt;td style="width:50%;" &gt;' + vecNombres[2] + '&lt;/td&gt;&lt;td style="width:50%;"&gt;' + json[i].Razon_social + '&lt;/td&gt;&lt;/tr&gt;'+
+		'&lt;tr&gt;&lt;td style="width:50%;" &gt;' + vecNombres[3] + '&lt;/td&gt;&lt;td style="width:50%;"&gt;' + json[i].Clase_actividad + '&lt;/td&gt;&lt;/tr&gt;'+
+		'&lt;tr&gt;&lt;td style="width:50%;" &gt;' + vecNombres[4] + '&lt;/td&gt;&lt;td style="width:50%;"&gt;' + json[i].Estrato + '&lt;/td&gt;&lt;/tr&gt;'+
+		'&lt;tr&gt;&lt;td style="width:50%;" &gt;' + vecNombres[5] + '&lt;/td&gt;&lt;td style="width:50%;"&gt;' + json[i].Tipo_vialidad + '&lt;/td&gt;&lt;/tr&gt;'+
+		'&lt;tr&gt;&lt;td style="width:50%;" &gt;' + vecNombres[6] + '&lt;/td&gt;&lt;td style="width:50%;"&gt;' + json[i].Calle + '&lt;/td&gt;&lt;/tr&gt;'+
+		'&lt;tr&gt;&lt;td style="width:50%;" &gt;' + vecNombres[7] + '&lt;/td&gt;&lt;td style="width:50%;"&gt;' + json[i].Num_Exterior + '&lt;/td&gt;&lt;/tr&gt;'+
+		'&lt;tr&gt;&lt;td style="width:50%;" &gt;' + vecNombres[8] + '&lt;/td&gt;&lt;td style="width:50%;"&gt;' + json[i].Num_Interior + '&lt;/td&gt;&lt;/tr&gt;'+
+		'&lt;tr&gt;&lt;td style="width:50%;" &gt;' + vecNombres[9] + '&lt;/td&gt;&lt;td style="width:50%;"&gt;' + json[i].Colonia + '&lt;/td&gt;&lt;/tr&gt;'+
+		'&lt;tr&gt;&lt;td style="width:50%;" &gt;' + vecNombres[10] + '&lt;/td&gt;&lt;td style="width:50%;"&gt;' + json[i].CP + '&lt;/td&gt;&lt;/tr&gt;'+
+		'&lt;tr&gt;&lt;td style="width:50%;" &gt;' + vecNombres[11] + '&lt;/td&gt;&lt;td style="width:50%;"&gt;' + json[i].Ubicacion + '&lt;/td&gt;&lt;/tr&gt;'+
+		'&lt;tr&gt;&lt;td style="width:50%;" &gt;' + vecNombres[12] + '&lt;/td&gt;&lt;td style="width:50%;"&gt;' + json[i].Telefono + '&lt;/td&gt;&lt;/tr&gt;'+
+		'&lt;tr&gt;&lt;td style="width:50%;" &gt;' + vecNombres[13] + '&lt;/td&gt;&lt;td style="width:50%;"&gt;' + json[i].Correo_e + '&lt;/td&gt;&lt;/tr&gt;'+
+		'&lt;tr&gt;&lt;td style="width:50%;" &gt;' + vecNombres[14] + '&lt;/td&gt;&lt;td style="width:50%;"&gt;' + json[i].Sitio_internet + '&lt;/td&gt;&lt;/tr&gt;'+
+		'&lt;tr&gt;&lt;td style="width:50%;" &gt;' + vecNombres[15] + '&lt;/td&gt;&lt;td style="width:50%;"&gt;' + json[i].Tipo + '&lt;/td&gt;&lt;/tr&gt;'+
+		'&lt;tr&gt;&lt;td style="width:50%;" &gt;' + vecNombres[16] + '&lt;/td&gt;&lt;td style="width:50%;"&gt;' + json[i].Latitud + '&lt;/td&gt;&lt;/tr&gt;'+
+		'&lt;tr&gt;&lt;td style="width:50%;" &gt;' + vecNombres[17] + '&lt;/td&gt;&lt;td style="width:50%;"&gt;' + json[i].Longitud + 
+'&lt;/td&gt;&lt;/tr&gt;'+
+		'&lt;tr&gt;&lt;td style="width:50%;" &gt;' + vecNombres[18] + '&lt;/td&gt;&lt;td style="width:50%;"&gt;' + json[i].CentroComercial + '&lt;/td&gt;&lt;/tr&gt;'+
+		'&lt;tr&gt;&lt;td style="width:50%;" &gt;' + vecNombres[19] + '&lt;/td&gt;&lt;td style="width:50%;"&gt;' + json[i].TipoCentroComercial + '&lt;/td&gt;&lt;/tr&gt;'+
+		'&lt;tr&gt;&lt;td style="width:50%;" &gt;' +vecNombres[20] + '&lt;/td&gt;&lt;td style="width:50%;"&gt;' + json[i].NumLocal +  
+'&lt;/td&gt;&lt;/tr&gt;'
+		codHtml += '&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;br&gt;&lt;br&gt;';
+		}
+		
+		$('#tabDenue').html(codHtml);
+	});	
+}  
+        </pre>
+                                                </div>
+                                            </div>
+                                        </div>
+										
+										
+			
+										
+										
+										
+   
+    <div class="panel-heading" role="tab" id="headingThree">
+        <h4 class="panel-title">
+            <a class="collapsed" role="button" data-toggle="collapse" data-parent="#accordionBusqueda" href="#collapseThree" aria-expanded="false" aria-controls="collapseThree" >
+                Descargar
+            </a>
+        </h4>
+    </div>
+    <div id="collapseThree" class="panel-collapse collapse" role="tabpanel" aria-labelledby="headingThree">
+        <div class="panel-body" >
+            Para descargar el ejemplo completo <a href="/servicios/descargas/denue_busqueda.zip" >aquí</a>.
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div><!--accordion búsqueda end-->
+									
+     <div class"panel-group" id="accordionNombre" display="none" role="tablist" aria-multiselectable="true" style= "display: none">		
+    <div class="panel panel-default">
+            <div class="panel-heading" role="tab" id="headingOneNombre">
+                   <h4 class="panel-title">
+                       <a role="button" data-toggle="collapse" data-parent="#accordionNombre" href="#collapseOneNombre" aria-expanded="true" aria-controls="collapseOneNombre"  aria-label=" el código html es  html,  head,   style, body,  table{  background-color: #ffffff;  font-family: Arial, Helvetica, sans-serif;   font-size: 9pt;  font-weight: normal;   text-decoration: none;   color: #000000}  /style,    script src=../js/jquery-1.11.1.min.js   type=text/javascript   /script,  script src=../js/apiDenue.js  /script,  /head,  body,   div,   div id=tabDenue    /div,    input type=button onclick   =  llamarApiDenueBus();   value=  Ver ficha,   Condicin:  input style=   max-width:120px   type= text  id= condi  value=  camiones,   Latitud: input style= max-width:120px;    type=  text   id= lat    value=21.85717833,   Longitud:  input style=  max-width:120px;   type=   text    id=lon value=-102.28487238,    Metros: input style=  max-width:120px   type= text  id= mts  value= 230     /div       /body   /html	">
+                           Html
+                       </a>
+                   </h4>
+               </div>
+                 <div id="collapseOneNombre" class="panel-collapse collapse in" role="tabpanel" aria-labelledby="headingOneNombre">
+                     <div class="panel-body">
+                         <pre class="brush: xml">
+&lt;html&gt;
+    &lt;head&gt;
+        &lt;style&gt;
+            body,table{ 
+            background-color: #ffffff;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 9pt;
+            font-weight: normal;
+            text-decoration: none;
+            color: #000000}
+        &lt;/style&gt;
+		&lt;script type="text/javascript" src="http://code.jquery.com/jquery-1.11.2.min.js"&gt;&lt;/script&gt;
+        &lt;script src="js/Api_BusquedaNombre.js"&gt;&lt;/script&gt;
+    &lt;/head&gt;
+    &lt;body&gt;
+        &lt;div&gt;
+			&lt;div id="tabDenue"&gt;&lt;/div&gt;
+			&lt;label for="NombreRS"&gt;Nombre&oacute;RS: &lt;/label&gt;&lt;input style="max-width:120px;" type="text" id="NombreRS" aria-label="Establecimiento"  value="MARRIOT"  /&gt;
+			&lt;label for="CveE"&gt;CveEntidad: &lt;/label&gt;&lt;input style="max-width:120px;" type="text" id="CveE" aria-label="CveEntidad"  value="1"  /&gt;
+			&lt;label for="pIni"&gt;P&aacute;gina inicial: &lt;/label&gt;&lt;input style="max-width:120px;" type="text" id="pIni" aria-label="Paginicial"  value="1"  /&gt;
+			&lt;label for="pFin"&gt;P&aacute;gina final: &lt;/label&gt;&lt;input style="max-width:120px;" type="text" id="pFin" aria-label="Pagfinal"  value="10"  /&gt;
+			&lt;input type="button" onclick="llamarApiDBuscarNombre();" value="Ver listado"  aria-label="Ver listado" /&gt;
+		&lt;div&gt;
+    &lt;/body&gt;
+&lt;/html&gt;	
+
+        </pre>
+                                                </div>
+                                            </div>
+ </div>    
+ 
+       <div class="panel panel-default">
+                  <div class="panel-heading" role="tab" id="headingTwoNombre">
+                    <h4 class="panel-title">
+                  <a class="collapsed" role="button" data-toggle="collapse" data-parent="#accordionNombre" href="#collapseTwoNombre" aria-expanded="false" aria-controls="collapseTwoNombre"  >
+                        Javascript
+                   </a>
+             </h4>
+   </div>
+ <div id="collapseTwoNombre" class="panel-collapse collapse" role="tabpanel" aria-labelledby="headingTwoNombre">
+  <div class="panel-body">
+   <pre class="brush:js">
+													
+// Cuando ya tengas tu token reemplaza el texto 'AQUÍ_VA_TU_TOKEN' de la siguiente variable con él.
+var token = 'AQUÍ_VA_TU_TOKEN';
+		
+var urlApiBusqueda = "https://www.inegi.org.mx/app/api/denue/v1/consulta/nombre/#EstabORazonSoc/#CveEnt/#PosIni/#PosFin/#token";
+var vecNombres = [
+'id de establecimiento',
+'Nombre del establecimiento:',
+'Raz&oacute;n social:',
+'Nombre de la clase de actividad:',
+'Personal ocupado (estrato):',
+'Tipo de vialidad:',
+'Nombre de la vialidad:',
+'Calle:',
+'N&uacute;mero exterior :',
+'N&uacute;mero o letra interior:',
+'Colonia:',
+'Nombre del asentamiento humano:',
+'C&oacute;digo postal:',
+'Entidad,Municipio,Localidad:',
+'N&uacute;mero de tel&eacute;fono:',
+'Correo electr&oacute;nico:',
+'Sitio en Internet:',
+'Tipo de establecimiento:',
+'Longitud:',
+'Latitud:',
+'Tipo de corredor industrial:',
+'Nombre del corredor industrial:',
+'N&uacute;mero de local:'];
+
+
+function llamarApiDBuscarNombre(){
+     var Nombre = $('#NombRS').val();
+	var CveEntidad = $('#CveE').val();
+	var PosInicial = $('#RegIni').val();
+	var PosFinal = $('#RegFinFin').val();
+	var token = 'AQUI_VA_TU_TOKEN';
+	var urlApiBusquedaTmp = urlApiBusqueda.replace('#NombRS',Nombre);
+	urlApiBusquedaTmp = urlApiBusquedaTmp.replace('#CveEnt',CveEntidad);
+	urlApiBusquedaTmp = urlApiBusquedaTmp.replace('#RegIni',PosInicial);
+	urlApiBusquedaTmp = urlApiBusquedaTmp.replace('#RegFinFin',PosFinal);
+	urlApiBusquedaTmp = urlApiBusquedaTmp.replace('#token',token);
+	
+	$.getJSON( urlApiBusquedaTmp, function( json ) {  
+		var codHtml = '';
+		for(var i = 0; i < json.length; i++){
+		codHtml += '&lt;table style="width:50%;"&gt;';
+		codHtml += '&lt;tr&gt;&lt;th colspan="2"&gt;Establecimiento ' + (i + 1) + '&lt;/th&gt;&lt;/tr&gt;';
+		codHtml += '&lt;tr&gt;&lt;td style="width:50%;" &gt;' + vecNombres[0] + '&lt;/td&gt;&lt;td style="width:50%;"&gt;' + json[i].Id + '&lt;/td&gt;&lt;/tr&gt;'+
+		'&lt;tr&gt;&lt;td style="width:50%;" &gt;' + vecNombres[1] + '&lt;/td&gt;&lt;td style="width:50%;"&gt;' + json[i].Nombre + '&lt;/td&gt;&lt;/tr&gt;'+
+		'&lt;tr&gt;&lt;td style="width:50%;" &gt;' + vecNombres[2] + '&lt;/td&gt;&lt;td style="width:50%;"&gt;' + json[i].Razon_social + '&lt;/td&gt;&lt;/tr&gt;'+
+		'&lt;tr&gt;&lt;td style="width:50%;" &gt;' + vecNombres[3] + '&lt;/td&gt;&lt;td style="width:50%;"&gt;' + json[i].Clase_actividad + '&lt;/td&gt;&lt;/tr&gt;'+
+		'&lt;tr&gt;&lt;td style="width:50%;" &gt;' + vecNombres[4] + '&lt;/td&gt;&lt;td style="width:50%;"&gt;' + json[i].Estrato + '&lt;/td&gt;&lt;/tr&gt;'+
+		'&lt;tr&gt;&lt;td style="width:50%;" &gt;' + vecNombres[5] + '&lt;/td&gt;&lt;td style="width:50%;"&gt;' + json[i].Tipo_vialidad + '&lt;/td&gt;&lt;/tr&gt;'+
+		'&lt;tr&gt;&lt;td style="width:50%;" &gt;' + vecNombres[6] + '&lt;/td&gt;&lt;td style="width:50%;"&gt;' + json[i].Calle + '&lt;/td&gt;&lt;/tr&gt;'+
+		'&lt;tr&gt;&lt;td style="width:50%;" &gt;' + vecNombres[7] + '&lt;/td&gt;&lt;td style="width:50%;"&gt;' + json[i].Num_Exterior + '&lt;/td&gt;&lt;/tr&gt;'+
+		'&lt;tr&gt;&lt;td style="width:50%;" &gt;' + vecNombres[8] + '&lt;/td&gt;&lt;td style="width:50%;"&gt;' + json[i].Num_Interior + '&lt;/td&gt;&lt;/tr&gt;'+	
+        '&lt;tr&gt;&lt;td style="width:50%;" &gt;' + vecNombres[9] + '&lt;/td&gt;&lt;td style="width:50%;"&gt;' + json[i].Colonia + '&lt;/td&gt;&lt;/tr&gt;'+			
+		'&lt;tr&gt;&lt;td style="width:50%;" &gt;' + vecNombres[10] + '&lt;/td&gt;&lt;td style="width:50%;"&gt;' + json[i].CP + '&lt;/td&gt;&lt;/tr&gt;'+
+		'&lt;tr&gt;&lt;td style="width:50%;" &gt;' + vecNombres[11] + '&lt;/td&gt;&lt;td style="width:50%;"&gt;' + json[i].Ubicacion + '&lt;/td&gt;&lt;/tr&gt;'+
+		'&lt;tr&gt;&lt;td style="width:50%;" &gt;' + vecNombres[12] + '&lt;/td&gt;&lt;td style="width:50%;"&gt;' + json[i].Telefono + '&lt;/td&gt;&lt;/tr&gt;'+
+		'&lt;tr&gt;&lt;td style="width:50%;" &gt;' + vecNombres[13] + '&lt;/td&gt;&lt;td style="width:50%;"&gt;' + json[i].Correo_e + '&lt;/td&gt;&lt;/tr&gt;'+
+		'&lt;tr&gt;&lt;td style="width:50%;" &gt;' + vecNombres[14] + '&lt;/td&gt;&lt;td style="width:50%;"&gt;' + json[i].Sitio_internet + '&lt;/td&gt;&lt;/tr&gt;'+
+		'&lt;tr&gt;&lt;td style="width:50%;" &gt;' + vecNombres[15] + '&lt;/td&gt;&lt;td style="width:50%;"&gt;' + json[i].Tipo + '&lt;/td&gt;&lt;/tr&gt;'+
+		'&lt;tr&gt;&lt;td style="width:50%;" &gt;' + vecNombres[16] + '&lt;/td&gt;&lt;td style="width:50%;"&gt;' + json[i].Longitud + '&lt;/td&gt;&lt;/tr&gt;'+
+		'&lt;tr&gt;&lt;td style="width:50%;" &gt;' + vecNombres[17] + '&lt;/td&gt;&lt;td style="width:50%;"&gt;' + json[i].Latitud + '&lt;/td&gt;&lt;/tr&gt;' +
+                '&lt;tr&gt;&lt;td style="width:50%;" &gt;' + vecNombres[18] + '&lt;/td&gt;&lt;td style="width:50%;"&gt;' + json[i].tipo_corredor_industrial + 
+'&lt;/td&gt;&lt;/tr&gt;' +
+               '&lt;tr&gt;&lt;td style="width:50%;" &gt;' + vecNombres[17] + '&lt;/td&gt;&lt;td style="width:50%;"&gt;' + json[i].nom_corredor_industrial +
+'&lt;/td&gt;&lt;/tr&gt;' +
+              '&lt;tr&gt;&lt;td style="width:50%;" &gt;' + vecNombres[17] + '&lt;/td&gt;&lt;td style="width:50%;"&gt;' + json[i].numero_local +
+'&lt;/td&gt;&lt;/tr&gt;'
+		codHtml += '&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;br&gt;&lt;br&gt;';
+		}
+		
+		$('#tabDenue').html(codHtml);
+	});	
+}  
+        </pre>
+      </div>
+ </div>
+ </div>
+		   
+              <div class="panel-heading" role="tab" id="headingThreeNombre">
+                  <h4 class="panel-title">
+                      <a class="collapsed" role="button" data-toggle="collapse" data-parent="#accordionNombre" href="#collapseThreeNombre" aria-expanded="false" aria-controls="collapseThreeNombre" >
+                          Descargar
+                      </a>
+                  </h4>
+              </div>
+              <div id="collapseThreeNombre" class="panel-collapse collapse" role="tabpanel" aria-labelledby="headingThreeNombre">
+                  <div class="panel-body" >
+                      Para descargar el ejemplo completo <a href="/servicios/descargas/denue_Nombre.zip" >aquí</a>.
+                  </div>
+              </div>
+          </div>
+
+
+ <div class"panel-group" id="accordionBusquedaEntidad" display="none" role="tablist" aria-multiselectable="true" style= "display: none">		
+
+ 
+   <div class="panel panel-default">
+       <div class="panel-heading" role="tab" id="headingOneEntidad">
+             <h4 class="panel-title">
+             <a role="button" data-toggle="collapse" data-parent="#accordionBusquedaEntidad" href="#collapseOneEntidad" aria-expanded="true" aria-controls="collapseOneEntidad"  aria-label=" el código html es  html,  head,   style, body,  table{  background-color: #ffffff;  font-family: Arial, Helvetica, sans-serif;   font-size: 9pt;  font-weight: normal;   text-decoration: none;   color: #000000}  /style,    script src=../js/jquery-1.11.1.min.js   type=text/javascript   /script,  script src=../js/apiDenue.js  /script,  /head,  body,   div,   div id=tabDenue    /div,    input type=button onclick   =  llamarApiDenueBus();   value=  Ver ficha,   Condicin:  input style=   max-width:120px   type= text  id= condi  value=  camiones,   Latitud: input style= max-width:120px;    type=  text   id= lat    value=21.85717833,   Longitud:  input style=  max-width:120px;   type=   text    id=lon value=-102.28487238,    Metros: input style=  max-width:120px   type= text  id= mts  value= 230     /div       /body   /html	">
+                    Html
+              </a>
+                     </h4>
+                 </div>
+                 <div id="collapseOneEntidad" class="panel-collapse collapse in" role="tabpanel" aria-labelledby="headingOneEntidad">
+                     <div class="panel-body">
+                                                    <pre class="brush: xml">
+&lt;html&gt;
+    &lt;head&gt;
+        &lt;style&gt;
+            body,table{ 
+            background-color: #ffffff;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 9pt;
+            font-weight: normal;
+            text-decoration: none;
+            color: #000000}
+        &lt;/style&gt;
+		&lt;script type="text/javascript" src="http://code.jquery.com/jquery-1.11.2.min.js"&gt;&lt;/script&gt;
+        &lt;script src="js/Api_BusquedaEntidad.js"&gt;&lt;/script&gt;
+    &lt;/head&gt;
+    &lt;body&gt;
+        &lt;div&gt;
+			&lt;div id="tabDenue"&gt;&lt;/div&gt;
+			&lt;label for="Condic"&gt;Condici&oacute;n: &lt;/label&gt;&lt;input style="max-width:120px;" type="text" id="Condic" aria-label="Condic"  value="Restaurantes"  /&gt;
+			&lt;label for="CveE"&gt;CveEntidad: &lt;/label&gt;&lt;input style="max-width:120px;" type="text" id="CveE" aria-label="CveEntidad"  value="14"  /&gt;
+			&lt;label for="RegIni"&gt;Registro inicial: &lt;/label&gt;&lt;input style="max-width:120px;" type="text" id="RegIni" aria-label="Reginicial"  value="1"  /&gt;
+			&lt;label for="RegFin"&gt;Registro final: &lt;/label&gt;&lt;input style="max-width:120px;" type="text" id="pFin" aria-label="Regfinal"  value="10"  /&gt;
+			&lt;input type="button" onclick="llamarApiDBuscarPorEntidad();" value="Ver listado"  aria-label="Ver listado" /&gt;
+		&lt;div&gt;
+    &lt;/body&gt;
+&lt;/html&gt;	
+
+        </pre>
+                                                </div>
+                                            </div>
+ </div>    
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+  <div class="panel panel-default">
+                  <div class="panel-heading" role="tab" id="headingTwoEntidad">
+                    <h4 class="panel-title">
+                  <a class="collapsed" role="button" data-toggle="collapse" data-parent="#accordionBusquedaEntidad" href="#collapseTwoEntidad" aria-expanded="false" aria-controls="collapseTwoEntidad"  >
+                        Javascript
+                   </a>
+             </h4>
+   </div>
+ 
+ 
+ <div id="collapseTwoEntidad" class="panel-collapse collapse" role="tabpanel" aria-labelledby="headingTwoEntidad">
+  <div class="panel-body">
+   <pre class="brush:js">
+													
+// Cuando ya tengas tu token reemplaza el texto 'AQUÍ_VA_TU_TOKEN' de la siguiente variable con él.
+var token = 'AQUÍ_VA_TU_TOKEN';
+		
+var urlApiBusqueda = "https://www.inegi.org.mx/app/api/denue/v1/consulta/buscarEntidad/#EstabORazonSoc/#CveEnt/#PosIni/#PosFin/#token";
+var vecNombres = [
+'id de establecimiento',
+'Nombre del establecimiento:',
+'Raz&oacute;n social:',
+'Nombre de la clase de actividad:',
+'Personal ocupado (estrato):',
+'Tipo de vialidad:',
+'Nombre de la vialidad:',
+'Calle:',
+'N&uacute;mero exterior :',
+'N&uacute;mero o letra interior:',
+'Colonia:',
+'C&oacute;digo postal:',
+'Entidad,Municipio,Localidad:',
+'N&uacute;mero de tel&eacute;fono:',
+'Correo electr&oacute;nico:',
+'Sitio en Internet:',
+'Tipo de establecimiento:',
+'Longitud:',
+'Latitud:'];
+
+
+function llamarApiDBuscarPorEntidad(){
+     var Establecimiento = $('#EstoRS').val();
+	var CveEntidad = $('#CveE').val();
+	var PosInicial = $('#pIni').val();
+	var PosFinal = $('#pFin').val();
+	var token = 'AQUÍ_VA_TU_TOKEN' ;
+	var urlApiBusquedaTmp = urlApiBusqueda.replace('#EstabORazonSoc',Establecimiento);
+	urlApiBusquedaTmp = urlApiBusquedaTmp.replace('#CveEnt',CveEntidad);
+	urlApiBusquedaTmp = urlApiBusquedaTmp.replace('#PosIni',PosInicial);
+	urlApiBusquedaTmp = urlApiBusquedaTmp.replace('#PosFin',PosFinal);
+	urlApiBusquedaTmp = urlApiBusquedaTmp.replace('#token',token);
+	
+	$.getJSON( urlApiBusquedaTmp, function( json ) {  
+		var codHtml = '';
+		for(var i = 0; i < json.length; i++){
+		codHtml += '&lt;table style="width:50%;"&gt;';
+		codHtml += '&lt;tr&gt;&lt;th colspan="2"&gt;Establecimiento ' + (i + 1) + '&lt;/th&gt;&lt;/tr&gt;';
+		codHtml += '&lt;tr&gt;&lt;td style="width:50%;" &gt;' + vecNombres[0] + '&lt;/td&gt;&lt;td style="width:50%;"&gt;' + json[i].Id + '&lt;/td&gt;&lt;/tr&gt;'+
+		'&lt;tr&gt;&lt;td style="width:50%;" &gt;' + vecNombres[1] + '&lt;/td&gt;&lt;td style="width:50%;"&gt;' + json[i].Nombre + '&lt;/td&gt;&lt;/tr&gt;'+
+		'&lt;tr&gt;&lt;td style="width:50%;" &gt;' + vecNombres[2] + '&lt;/td&gt;&lt;td style="width:50%;"&gt;' + json[i].Razon_social + '&lt;/td&gt;&lt;/tr&gt;'+
+		'&lt;tr&gt;&lt;td style="width:50%;" &gt;' + vecNombres[3] + '&lt;/td&gt;&lt;td style="width:50%;"&gt;' + json[i].Clase_actividad + '&lt;/td&gt;&lt;/tr&gt;'+
+		'&lt;tr&gt;&lt;td style="width:50%;" &gt;' + vecNombres[4] + '&lt;/td&gt;&lt;td style="width:50%;"&gt;' + json[i].Estrato + '&lt;/td&gt;&lt;/tr&gt;'+
+		'&lt;tr&gt;&lt;td style="width:50%;" &gt;' + vecNombres[5] + '&lt;/td&gt;&lt;td style="width:50%;"&gt;' + json[i].Tipo_vialidad + '&lt;/td&gt;&lt;/tr&gt;'+
+		'&lt;tr&gt;&lt;td style="width:50%;" &gt;' + vecNombres[6] + '&lt;/td&gt;&lt;td style="width:50%;"&gt;' + json[i].Calle + '&lt;/td&gt;&lt;/tr&gt;'+
+		'&lt;tr&gt;&lt;td style="width:50%;" &gt;' + vecNombres[7] + '&lt;/td&gt;&lt;td style="width:50%;"&gt;' + json[i].Num_Exterior + '&lt;/td&gt;&lt;/tr&gt;'+
+		'&lt;tr&gt;&lt;td style="width:50%;" &gt;' + vecNombres[8] + '&lt;/td&gt;&lt;td style="width:50%;"&gt;' + json[i].Num_Interior + '&lt;/td&gt;&lt;/tr&gt;'+		
+		'&lt;tr&gt;&lt;td style="width:50%;" &gt;' + vecNombres[9] + '&lt;/td&gt;&lt;td style="width:50%;"&gt;' + json[i].CP + '&lt;/td&gt;&lt;/tr&gt;'+
+		'&lt;tr&gt;&lt;td style="width:50%;" &gt;' + vecNombres[10] + '&lt;/td&gt;&lt;td style="width:50%;"&gt;' + json[i].Ubicacion + '&lt;/td&gt;&lt;/tr&gt;'+
+		'&lt;tr&gt;&lt;td style="width:50%;" &gt;' + vecNombres[11] + '&lt;/td&gt;&lt;td style="width:50%;"&gt;' + json[i].Telefono + '&lt;/td&gt;&lt;/tr&gt;'+
+		'&lt;tr&gt;&lt;td style="width:50%;" &gt;' + vecNombres[12] + '&lt;/td&gt;&lt;td style="width:50%;"&gt;' + json[i].Correo_e + '&lt;/td&gt;&lt;/tr&gt;'+
+		'&lt;tr&gt;&lt;td style="width:50%;" &gt;' + vecNombres[13] + '&lt;/td&gt;&lt;td style="width:50%;"&gt;' + json[i].Sitio_internet + '&lt;/td&gt;&lt;/tr&gt;'+
+		'&lt;tr&gt;&lt;td style="width:50%;" &gt;' + vecNombres[14] + '&lt;/td&gt;&lt;td style="width:50%;"&gt;' + json[i].Tipo + '&lt;/td&gt;&lt;/tr&gt;'+
+		'&lt;tr&gt;&lt;td style="width:50%;" &gt;' + vecNombres[15] + '&lt;/td&gt;&lt;td style="width:50%;"&gt;' + json[i].Longitud + '&lt;/td&gt;&lt;/tr&gt;'+
+		'&lt;tr&gt;&lt;td style="width:50%;" &gt;' + vecNombres[16] + '&lt;/td&gt;&lt;td style="width:50%;"&gt;' + json[i].Latitud + '&lt;/td&gt;&lt;/tr&gt;'
+		codHtml += '&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;br&gt;&lt;br&gt;';
+		}
+		
+		$('#tabDenue').html(codHtml);
+	});	
+}  
+        </pre>
+      </div>
+ </div>
+ </div>
+                       <div class="panel panel-default">
+                              <div class="panel-heading" role="tab" id="headingThreeEntidad">
+                                                <h4 class="panel-title">
+                                                    <a class="collapsed" role="button" data-toggle="collapse" data-parent="#accordionBusquedaEntidad" href="#collapseThreeEntidad" aria-expanded="false" aria-controls="collapseThreeEntidad" >
+                                                        Descargar
+                                                    </a>
+                                                </h4>
+                             </div>
+                             <div id="collapseThreeEntidad" class="panel-collapse collapse" role="tabpanel" aria-labelledby="headingThreeEntidad">
+                                <div class="panel-body" >
+                                                    Para descargar el ejemplo completo <a href="/servicios/descargas/denue_Entidad.zip" >aquí</a>.
+                                </div>
+                               </div>
+                             </div>
+ 
+
+         </div>
+		 
+
+											
+									<!--accordion ficha-->
+                                    <div class="panel-group" id="accordionFicha" display= "none" role="tablist" aria-multiselectable="true" style= "display: none">
+                                        <div class="panel panel-default">
+                                            <div class="panel-heading" role="tab" id="headingOne">
+                                                <h4 class="panel-title">
+                                                    <a role="button" data-toggle="collapse" data-parent="#accordionFicha" href="#collapseOneFicha" aria-expanded="true" aria-controls="collapseOne"  aria-label=" el código html es  html,  head,   style, body,  table{  background-color: #ffffff;  font-family: Arial, Helvetica, sans-serif;   font-size: 9pt;  font-weight: normal;   text-decoration: none;   color: #000000}  /style,    script src=../js/jquery-1.11.1.min.js   type=text/javascript   /script,  script src=../js/apiDenue.js  /script,  /head,  body,   div,   div id=tabDenue    /div,    input type=button onclick   =  llamarApiDenueBus();   value=  Ver ficha,   Condicin:  input style=   max-width:120px   type= text  id= condi  value=  camiones,   Latitud: input style= max-width:120px;    type=  text   id= lat    value=21.85717833,   Longitud:  input style=  max-width:120px;   type=   text    id=lon value=-102.28487238,    Metros: input style=  max-width:120px   type= text  id= mts  value= 230     /div       /body   /html	">
+                                                        Html
+                                                    </a>
+                                                </h4>
+                                            </div>
+                                            <div id="collapseOneFicha" class="panel-collapse collapse in" role="tabpanel" aria-labelledby="headingOne">
+                                                <div class="panel-body">
+                                                    <pre class="brush: xml">
+&lt;html&gt;
+    &lt;head&gt;
+        &lt;style&gt;
+            body,table{ 
+            background-color: #ffffff;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 9pt;headingOne
+            font-weight: normal;
+            text-decoration: none;
+            color: #000000}
+        &lt;/style&gt;
+		&lt;script src="https://maps.googleapis.com/maps/api/js?v=3.exp"&gt;&lt;/script&gt;
+		&lt;script type="text/javascript" src="http://code.jquery.com/jquery-1.11.2.min.js"&gt;&lt;/script&gt;
+        &lt;script src="js/apiDenue.js"&gt;&lt;/script&gt;
+    &lt;/head&gt;
+    &lt;body&gt;
+        &lt;div&gt;
+			&lt;div id="map-canvas" style="width:100%;height:400px;"&gt;&lt;/div&gt;
+			&lt;br&gt;Id establecimiento: &lt;input type="text" id="idUE" value="6281106" /&gt;
+			&lt;input type="button" onclick="llamarApiDenue();" value="Ver marcador en mapa"/&gt;
+			&lt;br&gt;(Al presionar el marcador en el mapa se muestra la informaci&oacute;n del establecimiento)
+		&lt;div&gt;
+    &lt;/body&gt;
+&lt;/html&gt;	
+
+        </pre>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="panel panel-default">
+                                            <div class="panel-heading" role="tab" id="headingTwo">
+                                                <h4 class="panel-title">
+                                                    <a class="collapsed" role="button" data-toggle="collapse" data-parent="#accordionFicha" href="#collapseTwoFicha" aria-expanded="false" aria-controls="collapseTwo"  >
+                                                        Javascript
+                                                    </a>
+                                                </h4>
+                                            </div>
+                                            <div id="collapseTwoFicha" class="panel-collapse collapse" role="tabpanel" aria-labelledby="headingTwo">
+                                                <div class="panel-body">
+                                                    <pre class="brush: js">
+													
+// Cuando ya tengas tu token reemplaza el texto 'AQUÍ_VA_TU_TOKEN' de la siguiente variable con él.
+var token = 'AQUÍ_VA_TU_TOKEN';
+		
+var urlApiFicha = "https://www.inegi.org.mx/app/api/denue/v1/consulta/ficha/#idesta/#token";
+var vecNombres = [
+'Id de establecimiento',
+'Nombre de la unidad econ&oacute;mica:',
+'Raz&oacute;n social:',
+'Nombre de la clase de actividad:',
+'Personal ocupado (estrato):',
+'Tipo de vialidad:',
+'Nombre de la vialidad:',
+'N&uacute;mero exterior o km:',
+'N&uacute;mero o letra interior:',
+'Nombre del asentamiento humano:',
+'C&oacute;digo postal:',
+'Entidad,Municipio,Localidad:',
+'N&uacute;mero de tel&eacute;fono:',
+'Correo electr&oacute;nico:',
+'Sitio en Internet:',
+'Tipo de unidad econ&oacute;mica:',
+'Latitud:',
+'Longitud:'];
+
+var map;
+function initialize() {
+  var myLatlng = new google.maps.LatLng(23.84,-102.18);
+  var mapOptions = {
+	zoom: 4,
+	center: myLatlng
+  };
+  map = new google.maps.Map(document.getElementById('map-canvas'), mapOptions);
+}
+
+google.maps.event.addDomListener(window, 'load', initialize);
+   
+function llamarApiDenue(){
+	var idEstablecimiento = $('#idUE').val();;
+	var urlApiFichatemp = urlApiFicha.replace('#idesta',idEstablecimiento);
+	urlApiFichatemp = urlApiFichatemp.replace('#token',token);
+	$.getJSON( urlApiFichatemp, function( json ) {  
+		var codHtml = '&lt;table style="width:100%;"&gt;';
+			codHtml += '&lt;tr&gt;&lt;th colspan="2"&gt;Establecimiento&lt;/th&gt;&lt;/tr&gt;';
+				
+				codHtml += '&lt;tr &gt;&lt;td style="width:50%;" &gt;' + vecNombres[0] + '&lt;/td&gt;&lt;td style="width:50%;"&gt;' + json[0].Id + '&lt;/td&gt;&lt;/tr&gt;'+
+				'&lt;tr &gt;&lt;td style="width:50%;" &gt;' + vecNombres[1] + '&lt;/td&gt;&lt;td style="width:50%;"&gt;' + json[0].Nombre + '&lt;/td&gt;&lt;/tr&gt;'+
+				'&lt;tr &gt;&lt;td style="width:50%;" &gt;' + vecNombres[2] + '&lt;/td&gt;&lt;td style="width:50%;"&gt;' + json[0].Razon_social + '&lt;/td&gt;&lt;/tr&gt;'+
+				'&lt;tr &gt;&lt;td style="width:50%;" &gt;' + vecNombres[3] + '&lt;/td&gt;&lt;td style="width:50%;"&gt;' + json[0].Clase_actividad + '&lt;/td&gt;&lt;/tr&gt;'+
+				'&lt;tr &gt;&lt;td style="width:50%;" &gt;' + vecNombres[4] + '&lt;/td&gt;&lt;td style="width:50%;"&gt;' + json[0].Estrato + '&lt;/td&gt;&lt;/tr&gt;'+
+				'&lt;tr &gt;&lt;td style="width:50%;" &gt;' + vecNombres[5] + '&lt;/td&gt;&lt;td style="width:50%;"&gt;' + json[0].Tipo_vialidad + '&lt;/td&gt;&lt;/tr&gt;'+
+				'&lt;tr &gt;&lt;td style="width:50%;" &gt;' + vecNombres[6] + '&lt;/td&gt;&lt;td style="width:50%;"&gt;' + json[0].Calle + '&lt;/td&gt;&lt;/tr&gt;'+
+				'&lt;tr &gt;&lt;td style="width:50%;" &gt;' + vecNombres[7] + '&lt;/td&gt;&lt;td style="width:50%;"&gt;' + json[0].Num_Exterior + '&lt;/td&gt;&lt;/tr&gt;'+
+				'&lt;tr &gt;&lt;td style="width:50%;" &gt;' + vecNombres[8] + '&lt;/td&gt;&lt;td style="width:50%;"&gt;' + json[0].Num_Interior + '&lt;/td&gt;&lt;/tr&gt;'+
+				'&lt;tr &gt;&lt;td style="width:50%;" &gt;' + vecNombres[9] + '&lt;/td&gt;&lt;td style="width:50%;"&gt;' + json[0].Colonia + '&lt;/td&gt;&lt;/tr&gt;'+
+				'&lt;tr &gt;&lt;td style="width:50%;" &gt;' + vecNombres[10] + '&lt;/td&gt;&lt;td style="width:50%;"&gt;' + json[0].CP + '&lt;/td&gt;&lt;/tr&gt;'+
+				'&lt;tr &gt;&lt;td style="width:50%;" &gt;' + vecNombres[11] + '&lt;/td&gt;&lt;td style="width:50%;"&gt;' + json[0].Ubicacion + '&lt;/td&gt;&lt;/tr&gt;'+
+				'&lt;tr &gt;&lt;td style="width:50%;" &gt;' + vecNombres[12] + '&lt;/td&gt;&lt;td style="width:50%;"&gt;' + json[0].Telefono + '&lt;/td&gt;&lt;/tr&gt;'+
+				'&lt;tr &gt;&lt;td style="width:50%;" &gt;' + vecNombres[13] + '&lt;/td&gt;&lt;td style="width:50%;"&gt;' + json[0].Correo_e + '&lt;/td&gt;&lt;/tr&gt;'+
+				'&lt;tr &gt;&lt;td style="width:50%;" &gt;' + vecNombres[14] + '&lt;/td&gt;&lt;td style="width:50%;"&gt;' + json[0].Sitio_internet + '&lt;/td&gt;&lt;/tr&gt;'+
+				'&lt;tr &gt;&lt;td style="width:50%;" &gt;' + vecNombres[15] + '&lt;/td&gt;&lt;td style="width:50%;"&gt;' + json[0].Tipo + '&lt;/td&gt;&lt;/tr&gt;'+
+				'&lt;tr &gt;&lt;td style="width:50%;" &gt;' + vecNombres[16] + '&lt;/td&gt;&lt;td style="width:50%;"&gt;' + json[0].Longitud + '&lt;/td&gt;&lt;/tr&gt;'+
+				'&lt;tr &gt;&lt;td style="width:50%;" &gt;' + vecNombres[17] + '&lt;/td&gt;&lt;td style="width:50%;"&gt;' + json[0].Latitud + '&lt;/td&gt;&lt;/tr&gt;'
+				
+		
+		codHtml += '&lt;/table&gt;&lt;br&gt;';
+		crearMarcador(json[0].Nombre,codHtml,json[0].Latitud,json[0].Longitud);
+	});	
+}
+
+function crearMarcador(vtitulo, contenido, lat, lon){
+				var myLatlng = new google.maps.LatLng(lat,lon);
+				var contentString = contenido;
+				var titulo = vtitulo;
+				
+				  var infowindow = new google.maps.InfoWindow({
+					  content: contentString
+				  });
+
+				  var marker = new google.maps.Marker({
+					  position: myLatlng,
+					  map: map,
+					  title: titulo
+				  });
+				  google.maps.event.addListener(marker, 'click', function() {
+					infowindow.open(map,marker);
+				  });
+			}  
+        </pre>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="panel panel-default">
+                                            <div class="panel-heading" role="tab" id="headingThree">
+                                                <h4 class="panel-title">
+                                                    <a class="collapsed" role="button" data-toggle="collapse" data-parent="#accordionFicha" href="#collapseThreeFicha" aria-expanded="false" aria-controls="collapseThree" >
+                                                        Descargar
+                                                    </a>
+                                                </h4>
+                                            </div>
+                                            <div id="collapseThreeFicha" class="panel-collapse collapse" role="tabpanel" aria-labelledby="headingThree">
+                                                <div class="panel-body" >
+                                                    Para descargar el ejemplo completo <a href="/servicios/descargas/denue_ficha.zip" >aquí</a>.
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div><!--ficha end-->
+									<!-- accordeon end -->
+                                </div><!--fin del ejemplukix-->
+                            </div>
+                          </div>
+						
+						                            </div><!--tabpanel--><!--pad10-->
+					</div><!--rowdesf-->
+						
+		</div><!--col9-->
+	    </div></div><!--container-->
+    
+	<div id="PiePagina"></div><script src="/componentes/encabezado/js/enc_genera.min.js"></script>
+   <!--<script src="/lib/sitio/pla_funciones.js"></script>-->
+      <script>
+         
+    $(document).ready(function(){
+        SyntaxHighlighter.all()
+    
+    });//Ready
+    
+    </script>
+
+</body>
+</html>    
